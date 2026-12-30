@@ -1,0 +1,86 @@
+@layer views {
+  .bottom-panel {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 0;
+    padding-top: 8px;
+    border-radius: var(--radius-panel);
+    background: var(--panel);
+    box-shadow: var(--surface-edge);
+    overflow: hidden;
+  }
+  .bottom-panel-content {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+  }
+  .bottom-panel .instruments {
+    min-width: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .panel-resize-handle {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 10px;
+    touch-action: none;
+    cursor: ns-resize;
+    user-select: none;
+  }
+  .panel-resize-handle > span {
+    width: 40px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--line);
+  }
+  .panel-resize-handle:hover > span,
+  .panel-resize-handle:focus-visible > span,
+  .bottom-panel[data-resizing="true"] .panel-resize-handle > span {
+    background: var(--accent);
+  }
+  .panel-resize-handle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 8px;
+  }
+  .bottom-panel[data-resizing="true"] {
+    user-select: none;
+    cursor: ns-resize;
+  }
+  .bottom-panel .bottom-panel-toggle {
+    position: absolute;
+    top: 14px;
+    right: 8px;
+    z-index: 3;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .bottom-panel[data-collapsed="true"] {
+    padding: 0;
+  }
+  .bottom-panel[data-collapsed="true"] .bottom-panel-toggle {
+    top: 6px;
+  }
+  .bottom-panel[data-collapsed="true"] .bottom-panel-toggle svg {
+    transform: rotate(180deg);
+  }
+  .bottom-panel-summary {
+    height: 44px;
+    width: 100%;
+    padding: 0 48px 0 16px;
+    justify-content: flex-start;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .bottom-panel-summary:hover {
+    color: var(--text);
+  }
+}

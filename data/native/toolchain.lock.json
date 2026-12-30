@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "target": "esp32",
+  "cliVersion": "1.6.0",
+  "coreVersion": "3.3.12",
+  "archives": [
+    {
+      "name": "esp32",
+      "version": "3.3.12",
+      "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32-core-3.3.12.zip",
+      "checksum": "87401004f279a206781e368b66098a8383b7cf87cce7811a6afd0163503fa78f",
+      "size": 51102895,
+      "destination": "packages/esp32/hardware/esp32/3.3.12",
+      "format": "zip",
+      "strip": 1
+    },
+    {
+      "name": "esp-x32",
+      "version": "2601",
+      "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.gz",
+      "checksum": "4e090a6cbf1ff7769684d9a248c9b8bdbe4c0ada098adda54b4c67a91449afa7",
+      "size": 334265784,
+      "destination": "packages/esp32/tools/esp-x32/2601",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "esptool_py",
+      "version": "5.3.1",
+      "url": "https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-linux-amd64.tar.gz",
+      "checksum": "e9cc641f8e4a0b644b52836d7a6b59f3c6d3261213c5ccc41f8f3c3035d06aa4",
+      "size": 83577947,
+      "destination": "packages/esp32/tools/esptool_py/5.3.1",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "mkspiffs",
+      "version": "0.2.3",
+      "url": "https://github.com/igrr/mkspiffs/releases/download/0.2.3/mkspiffs-0.2.3-arduino-esp32-linux64.tar.gz",
+      "checksum": "5e1a4ff41385e842f389f6b5254102a547e566a06b49babeffa93ef37115cb5d",
+      "size": 50646,
+      "destination": "packages/esp32/tools/mkspiffs/0.2.3",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "mklittlefs",
+      "version": "4.0.2-db0513a",
+      "url": "https://github.com/earlephilhower/mklittlefs/releases/download/4.0.2/x86_64-linux-gnu-mklittlefs-db0513a.tar.gz",
+      "checksum": "7a70428b7089bf1c9d481b0e070e99cd8a430d37e197b7d3db64f24ba8891508",
+      "size": 54000,
+      "destination": "packages/esp32/tools/mklittlefs/4.0.2-db0513a",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "esp32-libs",
+      "version": "3.3.12",
+      "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32-libs-3.3.12.zip",
+      "checksum": "4efd0f654c860b018e0ca2f858042ea6a78d8c2d57eef790b0d480d63bb56edc",
+      "size": 48020175,
+      "destination": "packages/esp32/tools/esp32-libs/3.3.12",
+      "format": "zip",
+      "strip": 1
+    },
+    {
+      "name": "ctags",
+      "version": "5.8-arduino11",
+      "url": "https://downloads.arduino.cc/tools/ctags-5.8-arduino11-pm-x86_64-pc-linux-gnu.tar.bz2",
+      "checksum": "62b514f3aaf37b5429ef703853bb46365fb91b4754c1916d085bf134004886e3",
+      "size": 111604,
+      "destination": "packages/builtin/tools/ctags/5.8-arduino11",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "serial-discovery",
+      "version": "1.5.2",
+      "url": "https://downloads.arduino.cc/discovery/serial-discovery/serial-discovery_v1.5.2_Linux_64bit.tar.gz",
+      "checksum": "7a95d7386c66c0846fe4aa96b601e72783ae64f541eb2f5edb4fc9e69a04b6d3",
+      "size": 2163207,
+      "destination": "packages/builtin/tools/serial-discovery/1.5.2",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "mdns-discovery",
+      "version": "1.1.0",
+      "url": "https://downloads.arduino.cc/discovery/mdns-discovery/mdns-discovery_v1.1.0_Linux_64bit.tar.gz",
+      "checksum": "6966f406e5b6e80d82a388706d6d9d8a63d46035d19d1e6b4fb1ebeaf7fea056",
+      "size": 3220729,
+      "destination": "packages/builtin/tools/mdns-discovery/1.1.0",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "serial-monitor",
+      "version": "0.15.0",
+      "url": "https://downloads.arduino.cc/monitor/serial-monitor/serial-monitor_v0.15.0_Linux_64bit.tar.gz",
+      "checksum": "f1bc9680f2cff08688bc4ccbaf5e9be4ce38aa3f10d40a487a7704c04006f19b",
+      "size": 2446183,
+      "destination": "packages/builtin/tools/serial-monitor/0.15.0",
+      "format": "tar",
+      "strip": 1
+    },
+    {
+      "name": "dfu-discovery",
+      "version": "0.1.2",
+      "url": "https://downloads.arduino.cc/discovery/dfu-discovery/dfu-discovery_v0.1.2_Linux_64bit.tar.gz",
+      "checksum": "d82649741fd6cbe369d7fe22d290efd7e28e4d6fd0b81b7b1eabff43b495b5f8",
+      "size": 1731768,
+      "destination": "packages/builtin/tools/dfu-discovery/0.1.2",
+      "format": "tar",
+      "strip": 1
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+@layer base {
+  :root,
+  .application-frame {
+    --font-body: "DM Sans Variable", sans-serif;
+    --font-display: "Manrope Variable", sans-serif;
+    --radius-control: 14px;
+    --radius-pill: 999px;
+    --radius-stage: 32px;
+    --bg: #0a101a;
+    --background-app:
+      radial-gradient(ellipse at 12% 5%, #224c733d, transparent 58%),
+      radial-gradient(ellipse at 90% 75%, #4c3a7033, transparent 55%), var(--bg);
+    --panel: #111e2bea;
+    --panel-raised: #1d2a3a;
+    --field: #0c1623;
+    --line: #ffffff23;
+    --line-soft: #ffffff10;
+    --text: #edf4f2;
+    --muted: #a0b2b1;
+    --faint: #8ca1b1;
+    --accent: #66b6ff;
+    --accent-soft: #66b6ff1c;
+    --amber: #e7c586;
+    --danger: #ffab9e;
+    --color-panel-raised: #ffffff0c;
+    --color-hover: #ffffff15;
+    --color-scrollbar: #9ab3c280;
+    --color-accent-bright: color-mix(in srgb, var(--accent), white 35%);
+    --color-accent-ink: color-mix(in srgb, var(--accent) 12%, #080d17);
+    --color-warning-bg: #29241a;
+    --color-danger-bg: #30201f;
+    --color-live: #7ee6aa;
+    --canvas: #0b1423;
+    --surface-solid: #131f2e;
+    --surface-edge: inset 0 1px 0 #ffffff0c;
+    --surface-shadow: 0 8px 24px #02071126;
+    --header-height: 60px;
+    --header-fill: #0c162366;
+    --control-height: 36px;
+    --control-height-compact: 32px;
+    --radius-panel: 24px;
+    --radius-dialog: 28px;
+    --motion-fast: 160ms;
+    --motion-base: 260ms;
+    --ease-ui: cubic-bezier(0.22, 0.8, 0.24, 1);
+    --color-focus: var(--accent);
+    --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"],
+  .application-frame[data-theme="light"] {
+    --bg: #edf0f2;
+    --panel: #ffffff;
+    --panel-raised: #eef1f3;
+    --field: #f8f9fa;
+    --header-fill: #fafbfc;
+    --line: #bdc7ce;
+    --line-soft: #dce2e6;
+    --color-panel-raised: var(--panel-raised);
+    --text: #202a34;
+    --muted: #465561;
+    --faint: #596874;
+    --accent: #155e9c;
+    --color-accent-bright: #104e83;
+    --color-accent-ink: #ffffff;
+    --color-hover: #e8edf0;
+    --amber: #79500e;
+    --danger: #a53032;
+    --color-live: #166644;
+    --color-danger-bg: #fff1ef;
+    --color-warning-bg: #fff3d9;
+    --color-live-soft: #e7f4ed;
+    --color-danger-border: #dba6a3;
+    --color-live-border: #a6cbb8;
+    --color-scrollbar: #a7b1b9;
+    --accent-soft: #dfedfa;
+    --surface-solid: #ffffff;
+    --surface-edge: inset 0 0 0 1px var(--line-soft);
+    --surface-shadow: 0 3px 10px #202a3409;
+    color-scheme: light;
+  }
+}
+
+@layer utilities {
+  @media (pointer: coarse) {
+    :root,
+    .application-frame {
+      --control-height: 44px;
+      --control-height-compact: 44px;
+    }
+  }
+}

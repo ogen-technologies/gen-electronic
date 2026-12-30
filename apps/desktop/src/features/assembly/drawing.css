@@ -1,0 +1,62 @@
+.drawing-tools {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--line);
+}
+.drawing-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.drawing-actions button,
+.drawing-actions select {
+  flex: 0 0 auto;
+  min-height: 34px;
+  border-radius: var(--radius-control);
+  padding-inline: 9px;
+}
+.world-editor .drawing-actions select {
+  width: auto;
+}
+.drawing-actions button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.drawing-actions button:hover:not(:disabled) {
+  background: var(--panel-raised);
+}
+.drawing-actions .drawing-create {
+  background: var(--accent);
+  color: var(--color-accent-ink);
+  font-weight: 650;
+}
+.drawing-actions .drawing-create:hover:not(:disabled) {
+  background: var(--color-accent-bright, var(--accent));
+}
+.drawing-instruction {
+  padding: 3px 5px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.part-dimensions {
+  display: grid;
+  gap: 7px;
+  padding-block: 4px 3px;
+}
+.assembly-inspector .part-dimensions h3 {
+  margin-block: 5px 1px;
+}
+@media (max-width: 700px) {
+  .drawing-actions {
+    flex-wrap: wrap;
+  }
+}
+@media (pointer: coarse) {
+  .drawing-actions button,
+  .drawing-actions select {
+    min-height: 44px;
+  }
+}

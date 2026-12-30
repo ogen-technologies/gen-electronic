@@ -1,0 +1,411 @@
+@layer views {
+  :root {
+    --trace-1: #66b6ff;
+    --trace-2: #f6b954;
+    --trace-3: #8ed7ad;
+    --trace-4: #dca5f3;
+    --trace-5: #f78f9d;
+    --trace-6: #a1cee5;
+    --trace-7: #ccce82;
+    --trace-8: #b4a9ff;
+  }
+  [data-theme="light"] {
+    --trace-1: #176ab6;
+    --trace-2: #805715;
+    --trace-3: #14764b;
+    --trace-4: #795298;
+    --trace-5: #ac3e55;
+    --trace-6: #236c8c;
+    --trace-7: #626e20;
+    --trace-8: #6553b0;
+  }
+  .lab-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .lab-transport {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .lab-transport .analysis-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-variant-numeric: tabular-nums;
+    margin-right: 8px;
+  }
+  .lab-footer {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 5px 18px;
+    min-height: 40px;
+    color: var(--muted);
+    border-top: 1px solid var(--line-soft);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .lab-footer > button {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .lab-footer > span {
+    font-variant-numeric: tabular-nums;
+  }
+  .lab-error {
+    padding: 9px 15px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: var(--color-danger-bg);
+    color: var(--danger);
+    font-size: 12px;
+    flex-shrink: 0;
+    max-height: 110px;
+    overflow: auto;
+  }
+  .lab-error > svg {
+    flex-shrink: 0;
+  }
+  .lab-error > span {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  .lab-controls,
+  .lab-events {
+    padding: 12px 18px;
+  }
+  .lab-control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 12px;
+  }
+  .lab-control-row > .number-field {
+    flex: 1 1 110px;
+    max-width: 180px;
+    margin: 0;
+  }
+  .lab-control-row .number-field > span,
+  .lab-control-row .select-field > span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+  .lab-control-row select {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    font-size: 12px;
+    max-width: 190px;
+  }
+  .live-component {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 15px;
+    padding: 12px 0 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .live-component strong {
+    font-size: 13px;
+  }
+  .live-component span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .lab-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    min-height: 120px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .lab-empty strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .lab-empty > span {
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+  .lab-events > button {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    text-align: left;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 12px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .lab-events time {
+    width: 80px;
+    flex-shrink: 0;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .lab-events > button > svg {
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .lab-events > button:hover {
+    color: var(--accent);
+  }
+  .physics-details {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .physics-details summary {
+    cursor: pointer;
+    padding: 7px 0;
+    color: var(--text);
+  }
+  .physics-details > p {
+    max-width: 75ch;
+  }
+  .physics-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .physics-row > strong {
+    min-width: 35px;
+    color: var(--text);
+  }
+  .physics-row .number-field {
+    max-width: 160px;
+    margin: 0;
+  }
+  .trace-scope {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .trace-scope .scope-toolbar {
+    flex-wrap: wrap;
+    padding: 7px 16px;
+    gap: 10px;
+  }
+  .scope-window {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .probe-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 18px;
+    padding: 2px 18px 7px;
+    font-size: 11px;
+  }
+  .probe-list > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .probe-list i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+  .probe-list button {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+  .probe-list button:hover {
+    background: var(--color-hover);
+  }
+  .trace-chart {
+    min-height: 110px;
+    flex: 1;
+    padding: 0 14px 0 0;
+  }
+  .trace-chart svg {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    height: 100%;
+    cursor: crosshair;
+    overflow: visible;
+  }
+  .trace-chart line {
+    stroke: var(--line-soft);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .trace-chart text {
+    fill: var(--muted);
+    font: 12px var(--font-mono);
+  }
+  .trace-chart .trace-cursor {
+    stroke: var(--text);
+    stroke-dasharray: 3 3;
+  }
+  .trace-statistics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 18px;
+    padding: 4px 18px;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .trace-statistics strong {
+    font-weight: 500;
+    margin-right: 4px;
+  }
+  .lab-history {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 16px 8px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .lab-history input {
+    flex: 1;
+    min-width: 40px;
+  }
+  .lab-history span {
+    min-width: 65px;
+    font-variant-numeric: tabular-nums;
+  }
+  .danger-text {
+    color: var(--danger);
+  }
+  @container instruments (max-width: 730px) {
+    .laboratory .instrument-top {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 48px 4px 10px;
+    }
+    .lab-transport {
+      width: 100%;
+      justify-content: end;
+    }
+    .lab-transport .analysis-status {
+      margin-right: auto;
+    }
+    .lab-footer {
+      gap: 7px;
+      padding-inline: 12px;
+    }
+    .lab-footer > span:nth-child(2) {
+      display: none;
+    }
+    .scope-window {
+      margin-left: 0;
+    }
+    .lab-history > button:nth-last-child(2) {
+      display: none;
+    }
+    .lab-history {
+      gap: 4px;
+    }
+    .probe-list {
+      gap: 3px 10px;
+    }
+  }
+}
+
+@layer views {
+  .lab-transport {
+    flex-shrink: 0;
+  }
+  .lab-transport .icon-button {
+    width: var(--control-height);
+    min-width: var(--control-height);
+    height: var(--control-height);
+    min-height: var(--control-height);
+  }
+  .lab-footer {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+  .lab-footer > button {
+    flex-shrink: 0;
+  }
+  .lab-content:has(> .study-workspace) {
+    display: flex;
+    overflow: hidden;
+  }
+  .lab-control-row {
+    gap: 12px;
+  }
+  .lab-control-row > .select-field {
+    display: grid;
+    gap: 4px;
+    align-self: end;
+  }
+  .lab-control-row .select-field > span {
+    line-height: 1.4;
+  }
+  .trace-chart {
+    flex: 1;
+    min-height: 150px;
+  }
+  .trace-statistics {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .lab-history {
+    flex-wrap: wrap;
+    padding: 4px 16px 8px;
+    font-size: 12px;
+  }
+  @container instruments (max-width: 730px) {
+    .lab-footer > span:first-child {
+      flex: 1 1 200px;
+    }
+    .lab-footer > button {
+      margin-left: auto;
+    }
+    .lab-history input {
+      flex-basis: 50%;
+    }
+  }
+}
+@layer views {
+  .trace-scope {
+    height: 100%;
+    min-height: 100%;
+  }
+  .trace-scope > :not(.trace-chart) {
+    flex-shrink: 0;
+  }
+  .trace-chart {
+    position: relative;
+    margin: 0 12px;
+    padding: 0;
+  }
+  .trace-chart svg {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

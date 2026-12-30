@@ -1,0 +1,284 @@
+@layer views {
+  .inspector-panel .panel-tabs {
+    padding: 8px;
+    gap: 4px;
+  }
+  .inspector-panel .panel-tabs > button {
+    min-height: 36px;
+  }
+  .inspector-scroll {
+    padding: 12px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+  }
+  .inspector-panel .selected-component {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 16px;
+  }
+  .inspector-panel .selected-thumbnail {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .inspector-panel .selected-thumbnail .part-glyph {
+    width: 36px;
+    height: 34px;
+    transform: none;
+  }
+  .selected-identity {
+    min-width: 0;
+  }
+  .inspector-panel .selected-component h2 {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.35;
+    margin: 0;
+    text-wrap: auto;
+  }
+  .inspector-panel .selected-component p {
+    margin-top: 3px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .component-reference strong {
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .inspector-panel .property-section {
+    padding-block: 12px;
+    min-width: 0;
+  }
+  .inspector-panel .section-heading {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .inspector-panel .section-heading h3 {
+    font: 600 13px/1.4 var(--font-body);
+    letter-spacing: 0;
+  }
+  .property-fields {
+    display: grid;
+    gap: 8px;
+  }
+  .property-fields > .number-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+  }
+  .property-fields > .number-field .number-field-label {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .property-fields > .property-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 1fr);
+    margin: 0;
+    gap: 10px;
+  }
+  .property-fields select {
+    width: 100%;
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .inspector-panel .field-pair {
+    gap: 8px;
+    margin-block: 8px;
+  }
+  .inspector-panel .property-row {
+    min-height: 28px;
+    margin: 5px 0;
+    align-items: center;
+  }
+  .inspector-panel .property-row > b,
+  .inspector-panel .property-row > span:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .inspector-panel .reading-grid {
+    gap: 12px;
+  }
+  .inspector-panel .reading-grid strong {
+    font: 650 16px/1.4 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .inspector-panel .reading-grid > div > span {
+    margin-bottom: 2px;
+  }
+  .measurement-time {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .inspector-panel .measure-empty {
+    gap: 8px;
+  }
+  .inspector-panel .measure-empty > svg {
+    flex-shrink: 0;
+  }
+  .property-disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 550;
+  }
+  .property-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .property-disclosure > summary > span:first-of-type {
+    flex: 1;
+  }
+  .property-disclosure > summary > svg:first-child {
+    color: var(--muted);
+  }
+  .property-disclosure[open] > summary {
+    margin-bottom: 8px;
+  }
+  .property-disclosure[open] > summary > svg:last-child {
+    transform: rotate(90deg);
+  }
+  .inspector-panel .pin-connection-row {
+    display: grid;
+    grid-template-columns: minmax(44px, 0.7fr) minmax(0, 1fr) 32px;
+    gap: 6px;
+    min-height: 36px;
+    font-size: 12px;
+    align-items: center;
+  }
+  .inspector-panel .pin-connection-row > span {
+    overflow-wrap: anywhere;
+  }
+  .inspector-panel .pin-connection-row > input {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .inspector-panel .pin-connection-row > small {
+    grid-column: 2 / -1;
+    color: var(--faint);
+    text-align: right;
+  }
+  .inspector-panel .pin-connection-row > button,
+  .inspector-panel .thermal-connections .property-row > button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--muted);
+  }
+  .inspector-panel .pin-connection-row > button:hover,
+  .inspector-panel .thermal-connections .property-row > button:hover {
+    background: var(--color-hover);
+    color: var(--danger);
+  }
+  .inspector-panel .model-note {
+    margin: 12px 0;
+  }
+  .inspector-panel .provenance {
+    padding: 0 0 12px;
+  }
+  .inspector-panel .provenance > summary {
+    min-height: 36px;
+    display: list-item;
+    align-content: center;
+  }
+  .inspector-panel .delete-component {
+    min-height: 36px;
+    margin-block: 4px;
+  }
+  .inspector-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .inspector-lock {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .inspector-lock > svg {
+    margin-top: 2px;
+  }
+  .inspector-lock button {
+    color: var(--accent);
+    font-size: 12px;
+    min-height: 32px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .inspector-panel .board-intro {
+    padding: 4px 0 16px;
+  }
+  .inspector-panel .board-intro > svg {
+    margin-bottom: 8px;
+  }
+  .inspector-panel .board-intro h2 {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+  .inspector-panel .text-field {
+    margin-bottom: 12px;
+  }
+  .inspector-panel .thermal-connections > select,
+  .inspector-panel .thermal-link-input input {
+    min-height: var(--control-height);
+  }
+  .inspector-panel .thermal-link-input {
+    flex-wrap: wrap;
+  }
+  .inspector-panel .inspection-summary {
+    padding: 4px 0 16px;
+  }
+  .inspector-panel .diagnostics {
+    padding: 0;
+  }
+  .inspector-panel .diagnostic {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    padding: 12px;
+    gap: 8px;
+  }
+  .terminal-currents {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .terminal-currents > summary {
+    cursor: pointer;
+    min-height: 32px;
+    align-content: center;
+  }
+  .inspector-panel .footnote {
+    margin-top: 12px;
+  }
+  @media (pointer: coarse) {
+    .inspector-panel .panel-tabs > button,
+    .property-disclosure > summary {
+      min-height: 44px;
+    }
+  }
+}

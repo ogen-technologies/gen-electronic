@@ -1,0 +1,17 @@
+[package]
+name = "gen-adapters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+gen-domain.workspace = true
+gen-application.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip = { version = "=4.6.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+base64 = "=0.22.1"
+tempfile = "=3.23.0"
+rapier3d-f64 = { version = "=0.26.1", features = ["enhanced-determinism"] }
+sha2 = "=0.10.9"

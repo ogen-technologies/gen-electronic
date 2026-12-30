@@ -1,0 +1,1 @@
+{"identifier":"main-window","description":"Fenêtre locale. Aucun accès générique au shell, aux fichiers ou au réseau depuis la WebView.","windows":["main"],"permissions":["core:default"]}

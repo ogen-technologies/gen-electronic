@@ -1,0 +1,628 @@
+@layer views {
+  .viewport-label > span:last-child {
+    color: #acbfd0;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .viewport-label i {
+    width: 2px;
+    height: 2px;
+    background: #657c83;
+    border-radius: 50%;
+  }
+  .canvas-toolbox > button {
+    width: 30px;
+    height: 44px;
+    border-radius: var(--radius-control);
+    color: #8aa1aa;
+  }
+  .canvas-toolbox > button:not(:disabled):hover {
+    background: #2b3d45;
+    color: #d1deda;
+  }
+  .canvas-toolbox > button.active {
+    color: #82e7c5;
+    background: #2b5045;
+  }
+  .view-presets > button:hover {
+    background: #2c3c43;
+  }
+  .view-presets > span {
+    padding: 0 7px;
+    font-size: 12px;
+    color: #d4e4f3;
+    font-variant-numeric: tabular-nums;
+  }
+  .thermal-legend {
+    position: absolute;
+    top: 57px;
+    right: 17px;
+    width: 132px;
+    color: #b7c3c6;
+    font-size: 12px;
+    background: #152128b5;
+    padding: 9px;
+    border-radius: var(--radius-control);
+  }
+  .thermal-legend > div {
+    height: 4px;
+    border-radius: var(--radius-control);
+    background: linear-gradient(
+      90deg,
+      #1a3ba1,
+      #0a99db 32%,
+      #ffda38 65%,
+      #ff1f09
+    );
+    margin: 8px 0 5px;
+  }
+  .thermal-legend p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #91a4a8;
+  }
+  .pcb-outline {
+    fill: #1e473d;
+    stroke: #72a084;
+    stroke-width: 0.2;
+  }
+  /* These SVG sizes are board millimetres, not screen typography tokens. */
+  .pcb-component {
+    cursor: pointer;
+  }
+  .pcb-component.selected .component-body {
+    stroke: #9deacb;
+    stroke-width: 0.55;
+    filter: drop-shadow(0 0 0.9px #93dcb855);
+  }
+  .pcb-pin {
+    cursor: crosshair;
+  }
+  .pcb-pin > :is(circle, rect, ellipse) {
+    fill: #bba568;
+    stroke: #ddc690;
+    stroke-width: 0.13;
+  }
+  .pcb-pin > .pad-hole {
+    fill: #152027;
+    stroke: none;
+  }
+  .pcb-pin:hover > :is(circle, rect, ellipse) {
+    fill: #76e9be;
+    stroke: #c4ffe8;
+    stroke-width: 0.4;
+  }
+  .pcb-pin.connecting > :is(circle, rect, ellipse) {
+    fill: #76e9be;
+    stroke: #c4ffe8;
+    stroke-width: 0.4;
+  }
+  .trace-front {
+    stroke: #b0c388;
+    cursor: pointer;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trace-back {
+    stroke: #6895c9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .schematic .pcb-pin > :is(circle, rect, ellipse) {
+    fill: #14232b;
+    stroke: #86c4a9;
+    stroke-width: 0.2;
+  }
+  .schematic-net polyline,
+  .schematic-net .wire-junctions {
+    fill: none;
+    stroke: #5da58e;
+    stroke-width: 0.26;
+    stroke-linejoin: round;
+  }
+  .schematic-net text {
+    fill: #a8d7c6;
+    font: 500 2px var(--font-mono);
+    paint-order: stroke;
+    stroke: var(--canvas);
+    stroke-width: 0.64;
+    pointer-events: none;
+  }
+  .schematic-net.active polyline,
+  .schematic-net.active .wire-junctions,
+  .ratsnest-lines.active polyline {
+    stroke: #82cefa;
+    stroke-width: 0.35;
+    opacity: 1;
+  }
+  .schematic-net .wire-junctions,
+  .schematic-net.active .wire-junctions {
+    stroke-width: 1.16;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  .schematic-net.active text {
+    fill: #99d9ff;
+  }
+  .symbol-stroke {
+    stroke: #b3d0c5;
+    stroke-width: 0.35;
+    fill: none;
+  }
+  .pin-name {
+    fill: #acc1b9;
+    font-size: 1.5px;
+    paint-order: stroke;
+    stroke: var(--canvas);
+    stroke-width: 0.4;
+    pointer-events: none;
+  }
+  .tool-move .pcb-component {
+    cursor: grab;
+  }
+  .board-intro {
+    padding: 30px 16px;
+  }
+  .board-intro > svg {
+    color: var(--accent);
+    margin-bottom: 13px;
+  }
+  .board-intro h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .board-intro p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .loading-view {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset: 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .routing-controls {
+    position: absolute;
+    right: 18px;
+    top: 68px;
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--panel);
+    box-shadow: 0 4px 16px #0002;
+    z-index: 3;
+  }
+  .routing-controls label {
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .routing-controls select {
+    padding: 6px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    font-size: 12px;
+  }
+  .routing-controls input {
+    width: 65px;
+    padding: 6px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    font-size: 12px;
+  }
+  .routing-controls > span {
+    max-width: 130px;
+    line-height: 1.6;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .pcb-via {
+    cursor: pointer;
+    fill: #c8a86a;
+    stroke: #dec58e;
+    stroke-width: 0.1;
+  }
+  .pcb-via .pad-hole {
+    fill: #101c20;
+    stroke: none;
+  }
+  .pin-connections summary {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    color: var(--muted);
+    padding-bottom: 8px;
+  }
+  .pin-connection-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0;
+    min-height: 26px;
+  }
+  .pin-connection-row > span {
+    width: 44px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  .pin-connection-row input {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--field);
+    color: var(--text);
+    font-size: 12px;
+    padding: 5px;
+  }
+  .pin-connection-row small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pin-connection-row button {
+    padding: 4px;
+    color: var(--muted);
+  }
+  .symbol-hitbox {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 0.25;
+  }
+  .pcb-component.selected .symbol-hitbox {
+    stroke: var(--accent);
+    stroke-dasharray: 1 1;
+    fill: #69d9b008;
+  }
+  .canvas-stage {
+    position: relative;
+    flex: 1;
+    min-height: 160px;
+    border-radius: var(--radius-stage);
+    background: var(--canvas);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .three-canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .three-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+  .board-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .viewport-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+    z-index: 2;
+    color: #b8c8d8;
+    font-size: 12px;
+  }
+  .viewport-label > .viewport-title {
+    color: #d4e4f3;
+    font: 500 12px var(--font-body);
+    letter-spacing: 0.04em;
+  }
+  .canvas-toolbox {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px;
+    gap: 4px;
+    border-radius: 99px;
+    background: #121f30ee;
+    border: 1px solid #ffffff0c;
+    box-shadow: 0 8px 24px #02071138;
+    z-index: 3;
+  }
+  .canvas-toolbox button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #a0b7cc;
+  }
+  .canvas-toolbox button:hover {
+    color: #edf4f2;
+    background: #ffffff10;
+  }
+  .canvas-toolbox button.active {
+    color: #06101e;
+    background: #66b6ff;
+  }
+  .canvas-toolbox > div {
+    width: 1px;
+    height: 22px;
+    background: #ffffff18;
+    margin-inline: 4px;
+  }
+  .canvas-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a1b5ca;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .canvas-hint kbd {
+    font: inherit;
+  }
+  .canvas-hint i {
+    width: 2px;
+    height: 2px;
+    margin-inline: 4px;
+    border-radius: 50%;
+    background: #7b96ad;
+  }
+  .view-presets {
+    display: flex;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    gap: 4px;
+    z-index: 3;
+  }
+  .view-presets > button {
+    min-height: 44px;
+    padding: 8px 12px;
+    gap: 7px;
+    font-size: 12px;
+    background: #111d2de0;
+    border-radius: 99px;
+    color: #b8c8d8;
+  }
+  .view-overlays {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    top: 66px;
+    right: 20px;
+    z-index: 3;
+  }
+  .overlay-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    color: #aec0d2;
+    background: #111d2dd9;
+  }
+  .overlay-toggle.active {
+    color: #8bcbff;
+    background: #122c48e6;
+  }
+  .overlay-toggle.thermal.active {
+    color: #edc482;
+    background: #302616e6;
+  }
+  .viewport-failure {
+    color: var(--muted);
+    font-size: 12px;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 24px;
+    background: var(--surface-solid);
+  }
+  .viewport-failure p {
+    max-width: 55ch;
+    color: var(--muted);
+  }
+  .viewport-failure button {
+    padding: 12px 20px;
+    min-height: 44px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .job-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    transform: translateX(-50%);
+    z-index: 5;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: var(--surface-solid);
+    border-radius: 99px;
+    box-shadow: 0 6px 20px #0003;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .job-pill button {
+    color: var(--accent);
+    padding: 4px 8px;
+    min-height: 32px;
+  }
+  .svg-grid {
+    color: #6c8d8e38;
+  }
+  .mounting-hole {
+    fill: #152027;
+    stroke: #b3bb8e;
+    stroke-width: 0.3;
+  }
+  .svg-ruler {
+    fill: #728b92;
+    stroke: none;
+    font-size: 2px;
+    font-family: monospace;
+  }
+  .svg-ruler path {
+    stroke: #728b92;
+    stroke-width: 0.15;
+  }
+  .component-body {
+    fill: #29383a;
+    stroke: #b5c3a7;
+    stroke-width: 0.2;
+  }
+  .component-value {
+    fill: #93aba3;
+    font-size: 1.5px;
+    font-family: monospace;
+    pointer-events: none;
+  }
+  .component-ref {
+    fill: #c5d6bd;
+    font-size: 2.2px;
+    font-weight: 550;
+    pointer-events: none;
+  }
+  .ratsnest-lines polyline {
+    fill: none;
+    stroke: #9ba993;
+    stroke-width: 0.15;
+    stroke-dasharray: 0.7 0.7;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+  .schematic .component-body {
+    fill: #1a292f;
+    stroke: #79b9a2;
+  }
+  .wire-preview {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 0.3;
+    stroke-dasharray: 1 1;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .wire-preview[data-layer="F.Cu"] {
+    stroke: #f5c376;
+  }
+  .wire-preview[data-layer="B.Cu"] {
+    stroke: #7dbfff;
+  }
+  .connection-hint ~ .canvas-hint {
+    display: none;
+  }
+  .connection-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 86px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    font: 500 12px/1.35 var(--font-body);
+    padding: 6px 12px;
+    background: var(--surface-solid);
+    color: var(--accent);
+    border: 1px solid var(--line-soft);
+    border-radius: 99px;
+  }
+  @media (max-height: 700px) {
+    .connection-hint {
+      bottom: 62px;
+    }
+  }
+  .component-ref {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer views {
+  .view-presets select {
+    border: 0;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 11px;
+    height: 34px;
+    border-radius: 6px;
+    max-width: 135px;
+  }
+  .pin-tooltip {
+    position: absolute;
+    z-index: 4;
+    max-width: 230px;
+    padding: 7px 10px;
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+}
+
+@layer views {
+  .viewport-measurement {
+    position: absolute;
+    left: 70px;
+    bottom: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    max-width: calc(100% - 150px);
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: var(--surface-solid);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .viewport-measurement strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}

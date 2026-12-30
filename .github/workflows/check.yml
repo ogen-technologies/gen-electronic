@@ -1,0 +1,103 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core-and-ui:
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential dpkg-dev binutils desktop-file-utils xvfb xauth libglu1-mesa libquadmath0 libtbb12
+      - run: npm run contracts -- --check
+      - run: npm run setup
+      - run: npm run doctor
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Build Ubuntu desktop package
+        run: |
+          npm run build:linux -- --installer-only
+          (cd release/linux && sha256sum -c SHA256SUMS)
+      - name: Check the installed Electron application
+        env:
+          GEN_DATA_DIR: ${{ runner.temp }}/gen-electronic-smoke
+        run: |
+          sudo apt-get install -y ./release/linux/gen-electronic_*_amd64.deb
+          gen-electronic --check
+          xvfb-run -a gen-electronic --smoke-test
+          GEN_TEST_HOST=/usr/lib/gen-electronic/resources/gen-host \
+            GEN_NATIVE_DIR=/usr/lib/gen-electronic/resources/native \
+            node tests/native/industrial.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.system }}
+          path: |
+            release/linux/*.deb
+            release/linux/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-results-${{ matrix.system }}
+          path: |
+            test-results/
+            playwright-report/
+            ${{ runner.temp }}/gen-electronic-smoke/logs/
+
+  windows-native:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc libarchive
+      - run: npm run setup
+      - name: Build native Windows package
+        shell: pwsh
+        run: |
+          $env:GEN_WINDOWS_CC=(& msys2 -c 'cygpath -w /ucrt64/bin/gcc.exe').Trim()
+          $env:GEN_WINDOWS_CXX=(& msys2 -c 'cygpath -w /ucrt64/bin/g++.exe').Trim()
+          $env:GEN_ARCHIVE_TOOL=(& msys2 -c 'cygpath -w /usr/bin/bsdtar.exe').Trim()
+          $env:GEN_MAKENSIS=(Get-Command makensis -ErrorAction SilentlyContinue).Source
+          if (!$env:GEN_MAKENSIS) { $env:GEN_MAKENSIS = "${env:ProgramFiles(x86)}\NSIS\makensis.exe" }
+          if (!(Test-Path $env:GEN_MAKENSIS)) { choco install nsis -y }
+          npm run build:windows
+      - name: Verify packaged resources and AppContainer
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-ChildItem release/windows/*.zip).FullName "$env:RUNNER_TEMP/desktop"
+          $app="$env:RUNNER_TEMP/desktop/GenElectronic"
+          $env:ELECTRON_RUN_AS_NODE='1'
+          & "$app/GenElectronic.exe" "$app/resources/app/check.cjs"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Remove-Item Env:ELECTRON_RUN_AS_NODE
+          $env:GEN_NATIVE_DIR="$app/resources/native"
+          $env:GEN_TEST_HOST="$app/resources/gen-host.exe"
+          node tests/native/industrial.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop
+          path: |
+            release/windows/*-Setup.exe
+            release/windows/*.zip
+            release/windows/SHA256SUMS
+            .tooling/release-validation/evidence/industrial.json

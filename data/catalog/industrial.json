@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sn65hvd72-smd",
+    "name": "SN65HVD72 · RS-485",
+    "category": "Interfaces",
+    "kind": "rs485",
+    "description": "Transceiver différentiel 3,3 V semi-duplex. Modèle fonctionnel estimé.",
+    "width": 5,
+    "depth": 6,
+    "height": 1.75,
+    "pins": [
+      {
+        "id": "1",
+        "name": "RO",
+        "x": -2.7,
+        "y": -1.905,
+        "role": "passive"
+      },
+      {
+        "id": "2",
+        "name": "/RE",
+        "x": -2.7,
+        "y": -0.635,
+        "role": "passive"
+      },
+      {
+        "id": "3",
+        "name": "DE",
+        "x": -2.7,
+        "y": 0.635,
+        "role": "passive"
+      },
+      {
+        "id": "4",
+        "name": "DI",
+        "x": -2.7,
+        "y": 1.905,
+        "role": "passive"
+      },
+      {
+        "id": "5",
+        "name": "GND",
+        "x": 2.7,
+        "y": 1.905,
+        "role": "passive"
+      },
+      {
+        "id": "6",
+        "name": "A",
+        "x": 2.7,
+        "y": 0.635,
+        "role": "passive"
+      },
+      {
+        "id": "7",
+        "name": "B",
+        "x": 2.7,
+        "y": -0.635,
+        "role": "passive"
+      },
+      {
+        "id": "8",
+        "name": "VCC",
+        "x": 2.7,
+        "y": -1.905,
+        "role": "passive"
+      }
+    ],
+    "parameters": [],
+    "thermal": null,
+    "electricalModel": "functional",
+    "packageName": "SOIC-8",
+    "color": "#414d59",
+    "source": "Texas Instruments SN65HVD72 · https://www.ti.com/product/SN65HVD72 · seuils et impédances de simulation estimés",
+    "license": "CC0-1.0 — modèle original"
+  }
+]

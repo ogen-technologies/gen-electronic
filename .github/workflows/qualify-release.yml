@@ -1,0 +1,108 @@
+name: Qualify an installer
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [ubuntu-24.04, ubuntu-26.04, windows-11]
+        required: true
+      build_run:
+        description: Verify workflow run that built this revision
+        required: true
+      previous_run:
+        description: Verify workflow run with the previous desktop package
+        required: true
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKAGE_ARTIFACT: ${{ inputs.target == 'windows-11' && 'windows-desktop' || format('desktop-{0}', inputs.target) }}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc, cache: npm}
+      - uses: dtolnay/rust-toolchain@stable
+        with: {components: rustfmt}
+      - run: sudo apt-get update && sudo apt-get install -y build-essential dpkg-dev libglu1-mesa libquadmath0 libtbb12
+      - run: npm run setup
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qualify:source -- release/qualification
+      - uses: actions/upload-artifact@v4
+        with: {name: source-tests, path: release/qualification}
+
+  fresh:
+    runs-on: [self-hosted, ephemeral, "${{ inputs.target }}"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_ARTIFACT }}
+          path: release/candidate
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+      - shell: bash
+        run: |
+          shopt -s globstar nullglob
+          candidate=(release/candidate/**/*.deb release/candidate/**/*-Setup.exe)
+          test "${#candidate[@]}" = 1
+          node scripts/release/install.mjs --dir release/qualification --package "${candidate[0]}"
+      - uses: actions/upload-artifact@v4
+        with: {name: fresh-install, path: release/qualification}
+
+  desktop:
+    needs: [source, fresh]
+    runs-on: [self-hosted, ephemeral, gpu, "${{ inputs.target }}"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: {name: source-tests, path: release/qualification}
+      - uses: actions/download-artifact@v4
+        with: {name: fresh-install, path: release/qualification}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_ARTIFACT }}
+          path: release/candidate
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_ARTIFACT }}
+          path: release/previous
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.previous_run }}
+      - shell: bash
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          shopt -s globstar nullglob
+          candidate=(release/candidate/**/*.deb release/candidate/**/*-Setup.exe)
+          previous=(release/previous/**/*.deb release/previous/**/*-Setup.exe)
+          if (( ! ${#previous[@]} )); then previous=(release/previous/**/*.zip); fi
+          test "${#candidate[@]}" = 1
+          test "${#previous[@]}" = 1
+          node scripts/release/install.mjs --dir release/qualification --package "${candidate[0]}" --previous "${previous[0]}"
+          node scripts/release/check-desktop.mjs --dir release/qualification --package "${candidate[0]}"
+          node scripts/qualification.mjs --target "$TARGET" --dir release/qualification --revision HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualified-${{ inputs.target }}
+          path: release/qualification
+      - name: Prepare the user download without qualification logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: GenElectronic-${{ inputs.target }}-x64
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            release/qualification/${{ inputs.target }}/*.deb
+            release/qualification/${{ inputs.target }}/*-Setup.exe
+            release/qualification/${{ inputs.target }}/SHA256SUMS
+            release/qualification/${{ inputs.target }}/INSTALLATION.md

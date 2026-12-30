@@ -1,0 +1,239 @@
+.scene-gizmo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  touch-action: none;
+}
+.gizmo-handle {
+  outline: none;
+  color: #e9a49b;
+}
+.gizmo-handle.axis-y {
+  color: #8cd8a9;
+}
+.gizmo-handle.axis-z {
+  color: #82baff;
+}
+.gizmo-handle.axis-plane {
+  color: #cae3f6;
+}
+.gizmo-line,
+.gizmo-halo,
+.gizmo-hit {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gizmo-halo {
+  stroke: #102032;
+  stroke-width: 4.7px;
+}
+.gizmo-line {
+  stroke: currentColor;
+  stroke-width: 2.4px;
+}
+.gizmo-tip {
+  fill: currentColor;
+  stroke: #18283a;
+  stroke-width: 1px;
+}
+.axis-plane .gizmo-line {
+  fill: #284258;
+  stroke-width: 1.7px;
+}
+.gizmo-hit {
+  stroke: transparent;
+  stroke-width: 14px;
+  pointer-events: stroke;
+  cursor: grab;
+  touch-action: none;
+}
+.axis-plane .gizmo-hit {
+  fill: transparent;
+  pointer-events: all;
+  stroke-width: 5px;
+}
+.gizmo-origin {
+  fill: #eaf3fa;
+  stroke: #203445;
+  stroke-width: 2px;
+}
+.gizmo-label,
+.gizmo-value {
+  font: 600 12px var(--font-body);
+  paint-order: stroke;
+  stroke: #142236;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  fill: currentColor;
+}
+.gizmo-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.gizmo-value {
+  fill: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.gizmo-handle:hover,
+.gizmo-handle:focus-visible,
+.scene-gizmo[data-active="x"] .axis-x,
+.scene-gizmo[data-active="y"] .axis-y,
+.scene-gizmo[data-active="z"] .axis-z,
+.scene-gizmo[data-active="plane"] .axis-plane {
+  color: #fff0af;
+}
+.gizmo-handle:focus-visible .gizmo-halo {
+  stroke: #388dff;
+  stroke-width: 6px;
+}
+.scene-gizmo[data-active] .gizmo-hit {
+  cursor: grabbing;
+}
+.transform-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  padding: 4px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  box-shadow: 0 4px 12px #0002;
+}
+.transform-name {
+  max-width: 105px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 0 8px;
+}
+.transform-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12px;
+  border-radius: 6px;
+  color: var(--text);
+}
+.transform-bar button:hover,
+.transform-bar button:focus-visible {
+  background: var(--field);
+  color: var(--text);
+}
+.transform-bar button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--color-accent-ink);
+}
+.transform-bar .transform-snap {
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.transform-bar .transform-snap[aria-pressed="true"] {
+  background: var(--field);
+  color: var(--accent);
+}
+.transform-bar button:disabled {
+  opacity: 0.42;
+}
+.canvas-stage:has(.world-stage) .canvas-toolbox.circuit-3d {
+  top: 50%;
+  left: 10px;
+  bottom: auto;
+  transform: translateY(-50%);
+  flex-direction: column;
+  border-radius: 9px;
+  gap: 2px;
+  padding: 3px;
+}
+.canvas-toolbox.circuit-3d > button {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+.canvas-toolbox.circuit-3d > div {
+  width: 20px;
+  height: 1px;
+}
+.canvas-stage:has(.world-stage) .canvas-hint {
+  bottom: 16px;
+}
+.canvas-stage:has(.transform-bar) .canvas-hint {
+  display: none;
+}
+@container (max-width:520px) {
+  .transform-bar button:not(.transform-snap) span {
+    display: none;
+  }
+  .transform-name {
+    max-width: 76px;
+  }
+}
+@container (min-width:521px) {
+  .transform-bar {
+    left: 12px;
+    transform: none;
+  }
+}
+
+.view-compass {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  color: #c6dae5;
+}
+.view-compass .axis-x {
+  color: #e9a49b;
+}
+.view-compass .axis-y {
+  color: #8cd8a9;
+}
+.view-compass .axis-z {
+  color: #82baff;
+}
+.view-compass line {
+  stroke: currentColor;
+  stroke-width: 1.4px;
+}
+.view-compass circle {
+  fill: #16283b;
+  stroke: currentColor;
+}
+.view-compass text {
+  fill: currentColor;
+  font: 500 10px var(--font-body);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: #102032;
+  stroke-width: 2px;
+}
+@container (max-width:370px) {
+  .view-compass {
+    bottom: 54px;
+    width: 45px;
+    height: 45px;
+    right: 5px;
+  }
+}

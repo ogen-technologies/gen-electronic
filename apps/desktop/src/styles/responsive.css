@@ -1,0 +1,340 @@
+@layer utilities {
+  @media (max-width: 1250px) {
+    .file-command span {
+      display: none;
+    }
+    .document-actions .file-command {
+      width: 44px;
+      padding: 0;
+    }
+  }
+  @media (max-width: 1400px) {
+    .app-header {
+      gap: 12px;
+      padding-inline: 16px;
+    }
+    .command-trigger > span {
+      display: none;
+    }
+    .command-trigger {
+      width: 100px;
+    }
+    .library-slot {
+      width: 240px;
+    }
+    .inspector-slot {
+      width: 280px;
+    }
+    .workspace-primary-actions > .secondary-button {
+      padding-inline: 14px;
+    }
+  }
+  @media (max-width: 1099px) {
+    .header-divider,
+    .brand-light {
+      display: none;
+    }
+    .command-trigger {
+      width: 44px;
+      flex: none;
+      justify-content: center;
+      padding: 0;
+    }
+    .command-trigger kbd {
+      display: none;
+    }
+    .header-actions {
+      margin-left: auto;
+    }
+    .assistant-trigger > span {
+      display: none;
+    }
+    .assistant-trigger {
+      width: 44px;
+      padding: 0;
+    }
+    .workspace-bar {
+      padding: 12px 16px 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .workspace-heading > div > span {
+      display: none;
+    }
+    .workspace-heading {
+      min-width: 150px;
+    }
+    .workspace-heading h1 {
+      font-size: 18px;
+    }
+    .panel-slot {
+      position: absolute;
+      top: 60px;
+      bottom: 12px;
+      width: min(320px, calc(100% - 32px));
+      z-index: 10;
+      background: var(--surface-solid);
+      box-shadow: 0 12px 40px #02071166;
+    }
+    .library-slot {
+      left: 16px;
+    }
+    .inspector-slot {
+      right: 16px;
+    }
+    .workspace-body {
+      gap: 0;
+    }
+    .view-toolbar {
+      z-index: 11;
+    }
+    .selection-actions > span {
+      display: none;
+    }
+    .view-tabs > button {
+      padding-inline: 12px;
+    }
+    .status-bar {
+      gap: 12px;
+      padding-inline: 16px;
+    }
+  }
+  @media (max-width: 700px) {
+    .header-actions > :not(.document-actions),
+    .document-actions .file-command,
+    .command-trigger {
+      display: none;
+    }
+    .compact-actions {
+      display: block;
+    }
+    :root,
+    .application-frame {
+      --header-height: 60px;
+    }
+    .app-header {
+      padding: 8px;
+      gap: 8px;
+    }
+    .brand {
+      font-size: 16px;
+      gap: 6px;
+    }
+    .brand .brand-mark {
+      width: 28px;
+      height: 28px;
+    }
+    .header-actions {
+      gap: 0;
+    }
+    .window-controls {
+      gap: 0;
+    }
+    .window-control {
+      width: 44px;
+    }
+    .workspace-heading {
+      display: none;
+    }
+    .workspace-primary-actions {
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .workspace-primary-actions > .secondary-button {
+      padding-inline: 12px;
+      min-height: 44px;
+      font-size: 12px;
+    }
+    .run-group {
+      margin-left: auto;
+    }
+    .run-group select {
+      display: none;
+    }
+    .run-group .primary-button {
+      border-radius: 99px;
+    }
+    .simulate-button {
+      min-width: 110px;
+      min-height: 44px;
+      padding: 10px 14px;
+    }
+    .workspace-body {
+      padding-inline: 8px;
+      padding-bottom: 8px;
+    }
+    .view-toolbar {
+      gap: 2px;
+    }
+    .view-tabs {
+      flex: 1;
+      justify-content: center;
+    }
+    .view-tabs > button {
+      min-width: 44px;
+      font-size: 0;
+      padding: 0 8px;
+    }
+    .view-tabs > button svg {
+      width: 18px;
+      height: 18px;
+    }
+    .history-controls {
+      gap: 0;
+    }
+
+    .selection-actions {
+      position: absolute;
+      top: 68px;
+      right: 16px;
+      z-index: 8;
+      background: var(--surface-solid);
+      border-radius: 99px;
+    }
+    .canvas-hint {
+      display: none;
+    }
+    .viewport-label {
+      top: 14px;
+      left: 14px;
+    }
+    .canvas-toolbox {
+      bottom: 16px;
+    }
+    .canvas-stage {
+      border-radius: 20px;
+    }
+    .instrument-top {
+      flex-wrap: wrap;
+      gap: 4px;
+      min-height: 52px;
+      height: auto;
+    }
+    .instrument-tabs {
+      flex: 1;
+    }
+    .instrument-tabs > button {
+      font-size: 12px;
+      padding-inline: 10px;
+    }
+    .instrument-actions .analysis-status {
+      display: none;
+    }
+    .study-workspace {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .study-config,
+    .study-results {
+      overflow: visible;
+    }
+    .status-bar > span:nth-last-child(-n + 2) {
+      display: none;
+    }
+    .modal {
+      padding: 24px 20px;
+      max-height: calc(100dvh - var(--header-height) - 48px);
+      border-radius: 28px;
+    }
+    .modal-heading h2 {
+      font-size: 22px;
+    }
+    .form-columns,
+    .engine-grid,
+    .template-options {
+      grid-template-columns: 1fr;
+    }
+    .modal-footer {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .modal-footer > button {
+      width: 100%;
+    }
+    :where(input, textarea, select) {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 390px) {
+    .app-header {
+      gap: 6px;
+      padding-inline: 6px;
+    }
+    .brand > span {
+      display: none;
+    }
+    .workspace-primary-actions > .secondary-button {
+      flex: 1;
+    }
+    .run-group {
+      flex: 1;
+    }
+    .simulate-button {
+      width: 100%;
+    }
+    .history-controls {
+      display: none;
+    }
+  }
+  @media (max-height: 700px) {
+    .canvas-stage:has(> .board-svg) .canvas-toolbox {
+      bottom: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .workspace-bar {
+      padding-block: 8px;
+    }
+    .workspace-heading > div > span {
+      display: none;
+    }
+    .canvas-stage {
+      min-height: 100px;
+    }
+    .status-bar {
+      min-height: 26px;
+    }
+  }
+  @media (max-height: 520px) {
+    .workspace-body {
+      overflow-y: auto;
+    }
+    .main-workspace {
+      min-height: 420px;
+    }
+  }
+}
+
+@layer utilities {
+  @media (max-width: 700px) {
+    .project-boards {
+      flex-basis: 100%;
+      justify-content: space-between;
+    }
+    .project-boards label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .workspace-primary-actions .run-group select {
+      display: block;
+      min-width: 0;
+      width: 10.5rem;
+      max-width: 48vw;
+    }
+    .workspace-primary-actions .run-group {
+      flex: 1 0 auto;
+      justify-content: flex-end;
+    }
+    .workspace-primary-actions .simulate-button {
+      width: auto;
+      min-width: 74px;
+    }
+    .workspace-bar {
+      gap: 5px;
+      padding-block: 5px;
+    }
+  }
+}

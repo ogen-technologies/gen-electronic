@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Gen Electronic",
+  "version": "0.1.0",
+  "identifier": "com.genelectronic.studio",
+  "build": {
+    "frontendDist": "../../../dist",
+    "devUrl": "http://127.0.0.1:4371"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Gen Electronic",
+        "width": 1520,
+        "height": 980,
+        "minWidth": 1000,
+        "minHeight": 680,
+        "backgroundColor": "#10191e"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "shortDescription": "Atelier \u00e9lectronique local",
+    "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"]
+  }
+}

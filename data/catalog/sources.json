@@ -1,0 +1,379 @@
+{
+  "revision": 1,
+  "reviewedOn": "2026-11-23",
+  "policy": "Liens vers les sources primaires consultées. Les modèles, dessins, résistances internes DC, paramètres thermiques et courbes OCV/SOC sont des approximations originales sauf mention précise. Aucune fiche ou courbe constructeur n'est redistribuée ; CC0 concerne uniquement les définitions et géométries originales.",
+  "references": [
+    {
+      "id": "ultrasonic-hcsr04",
+      "title": "ElecFreaks — HC-SR04 (document hébergé par SparkFun)",
+      "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+      "scope": "Impulsion ≥10 µs et temps de vol, plage 2 cm–4 m ; modèle de module au brochage original VCC/GND/TRIG/ECHO."
+    },
+    {
+      "id": "laser-module",
+      "title": "Adafruit — laser rouge 650 nm",
+      "url": "https://www.adafruit.com/product/1054",
+      "scope": "Famille d’émetteurs ; modèle électrique, tolérance d’alignement et portée génériques estimés."
+    },
+    {
+      "id": "beam-receiver",
+      "title": "Adafruit — barrière optique IR",
+      "url": "https://www.adafruit.com/product/2167",
+      "scope": "Principe interruption émetteur/récepteur ; le récepteur laser de la bibliothèque est un module logique générique distinct du produit IR."
+    },
+    {
+      "id": "hct-buffer",
+      "title": "Texas Instruments — SN74HCT125",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hct125.pdf",
+      "scope": "Entrées TTL et alimentation 4,5–5,5 V ; module générique de trois canaux toujours activés, brochage original."
+    },
+    {
+      "id": "tmp36",
+      "title": "Analog Devices — TMP35/TMP36/TMP37",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf",
+      "scope": "TMP36 : 10 mV/°C, 750 mV à 25 °C ; modèle de module analogique, sans bruit ni dispersion."
+    },
+    {
+      "id": "lcd-hd44780",
+      "title": "Waveshare — LCD1602 compatible HD44780",
+      "url": "https://www.waveshare.com/datasheet/LCD_en_PDF/LCD1602.pdf",
+      "scope": "Commandes, initialisation 4/8 bits, DDRAM ; géométrie et thermique estimées."
+    },
+    {
+      "id": "pcf8574",
+      "title": "Texas Instruments — PCF8574",
+      "url": "https://www.ti.com/lit/ds/symlink/pcf8574.pdf",
+      "scope": "Adresses 7 bits et expandeur ; backpack générique P0=RS P1=RW P2=E P3=BL P4..7=D4..7."
+    },
+    {
+      "id": "ssd1306",
+      "title": "Solomon Systech — SSD1306 rev.1.1",
+      "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+      "scope": "I²C, commandes et GDDRAM ; défilement matériel non simulé, module 3,3 V générique."
+    },
+    {
+      "id": "max7219",
+      "title": "Analog Devices — MAX7219",
+      "url": "https://www.analog.com/en/products/MAX7219.html",
+      "scope": "Registres série, matrice 8×8, shutdown et scan limit ; mode sans décodage uniquement."
+    },
+    {
+      "id": "pir-module",
+      "title": "SunFounder — HC-SR501",
+      "url": "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/12-component_pir_motion.html",
+      "scope": "Détection de mouvement, domaine angulaire, sortie 3,3 V et temporisation ; échauffement initial non simulé."
+    },
+    {
+      "id": "soil-sen0193",
+      "title": "DFRobot — capteur capacitif SEN0193",
+      "url": "https://wiki.dfrobot.com/Capacitive_Soil_Moisture_Sensor_SKU_SEN0193",
+      "scope": "Sortie analogique et nécessité de calibration ; loi humidité/tension interpolée estimée."
+    },
+    {
+      "id": "water-flow",
+      "title": "Adafruit — débitmètre Hall YF-S201",
+      "url": "https://www.adafruit.com/product/828",
+      "scope": "450 impulsions/litre et domaine de débit ; niveau de sortie configurable, erreurs et turbulence non simulées."
+    },
+    {
+      "id": "linear-actuators",
+      "title": "Pololu — vérins linéaires",
+      "url": "https://www.pololu.com/category/127/linear-actuators",
+      "scope": "Familles et principe réversible DC ; forces, courses, vitesses et cinématique sont génériques."
+    },
+    {
+      "id": "motor-bridge",
+      "title": "Pololu — TB6612FNG carrier",
+      "url": "https://www.pololu.com/product/713",
+      "scope": "Principe du pont en H, entrées direction/PWM ; modèle un canal générique, brochage original distinct du module réel."
+    },
+    {
+      "id": "solar-panel",
+      "title": "Adafruit — panneau solaire 6 V / 6 W",
+      "url": "https://www.adafruit.com/product/1525",
+      "scope": "Famille nominale ; courbe I-V à une diode simplifiée originale, paramètres STC estimés."
+    },
+    {
+      "id": "solar-charge",
+      "title": "Texas Instruments — BQ24650",
+      "url": "https://www.ti.com/lit/ds/symlink/bq24650.pdf",
+      "scope": "Principes CC/CV et régulation de tension d’entrée solaire ; modèle moyen générique, sans reproduction du CI ni MPPT dynamique."
+    },
+    {
+      "id": "vishay-e-series",
+      "title": "Vishay — séries normalisées E3 à E192 (IEC 60063)",
+      "url": "https://www.vishay.com/docs/28372/e-series.pdf",
+      "scope": "Valeurs E12/E24 ; aucune disponibilité commerciale garantie."
+    },
+    {
+      "id": "vishay-chip-resistors",
+      "title": "Vishay D/CRCW e3",
+      "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "scope": "Dimensions des corps et puissances de résistances CMS ; pastilles génériques."
+    },
+    {
+      "id": "avx-ceramic",
+      "title": "KYOCERA AVX — diélectrique X7R",
+      "url": "https://www.kyocera-avx.com/products/ceramic-capacitors/surface-mount/x7r-dielectric/",
+      "scope": "Familles de diélectriques ; biais DC, température et vieillissement exclus du modèle C/ESR."
+    },
+    {
+      "id": "vishay-rectifiers",
+      "title": "Vishay 1N4001 à 1N4007",
+      "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+      "scope": "Ordres de grandeur d'un redresseur 1 A ; modèle générique, sans recouvrement ni avalanche."
+    },
+    {
+      "id": "vishay-signal-diode",
+      "title": "Vishay 1N4148",
+      "url": "https://www.vishay.com/docs/81857/1n4148.pdf",
+      "scope": "Principe de diode de signal et boîtier DO-35 ; pas de modèle fabricant."
+    },
+    {
+      "id": "vishay-zener",
+      "title": "Vishay BZX55",
+      "url": "https://www.vishay.com/docs/85604/bzx55.pdf",
+      "scope": "Tensions normalisées de diodes Zener ; résistance dynamique estimée."
+    },
+    {
+      "id": "bourns-potentiometer",
+      "title": "Bourns 3296",
+      "url": "https://www.bourns.com/docs/product-datasheets/3296.pdf",
+      "scope": "Principe trois bornes, gamme et résistance résiduelle ; brochage et dimensions génériques."
+    },
+    {
+      "id": "ti-regulator",
+      "title": "TI LM340 / LM7805 / LM7812 / LM7815",
+      "url": "https://www.ti.com/lit/ds/symlink/lm7800.pdf",
+      "scope": "Principe de régulateur linéaire et tensions nominales ; dropout et thermique estimés."
+    },
+    {
+      "id": "ti-battery-gauging",
+      "title": "TI SLUAAR3 — Battery Gauging Algorithm Comparison",
+      "url": "https://www.ti.com/lit/an/sluaar3/sluaar3.pdf",
+      "scope": "Comptage coulombique, OCV et limites liées au courant, à l'âge et à la température."
+    },
+    {
+      "id": "energizer-aa",
+      "title": "Energizer E91 AA alcaline",
+      "url": "https://data.energizer.com/pdfs/E91NA0426.pdf",
+      "scope": "1,5 V, dimensions 14,5 × 50,5 mm, IR neuve 150–300 mΩ ; capacité du profil estimée à faible drain."
+    },
+    {
+      "id": "energizer-aaa",
+      "title": "Energizer E92 AAA alcaline",
+      "url": "https://data.energizer.com/pdfs/E92_Max_NA-NOV.pdf",
+      "scope": "1,5 V, dimensions 10,5 × 44,5 mm, IR neuve 150–300 mΩ ; capacité dépendante du drain."
+    },
+    {
+      "id": "duracell-formats",
+      "title": "Duracell — bibliothèque de fiches techniques",
+      "url": "https://duracell.com/techlibrary/product-technical-data-sheets",
+      "scope": "Repérage des familles et formats ; capacités, résistances DC et courbes des profils génériques sont estimées."
+    },
+    {
+      "id": "energizer-9v",
+      "title": "Energizer 522 / 6LR61",
+      "url": "https://data.energizer.com/pdfs/522.pdf",
+      "scope": "9 V, dimensions maximales et effet du courant sur la capacité ; capacité du profil estimée."
+    },
+    {
+      "id": "energizer-cr123",
+      "title": "Energizer 123 / CR17345",
+      "url": "https://data.energizer.com/pdfs/123.pdf",
+      "scope": "3 V, 1500 mAh à 100 Ω et 21 °C, 17 × 34,5 mm ; PTC interne non reproduite."
+    },
+    {
+      "id": "energizer-lr44",
+      "title": "Energizer A76 / LR44",
+      "url": "https://energizer.com/wp-content/uploads/2024/09/a76z-.pdf",
+      "scope": "1,5 V, 175 mAh à 6,8 kΩ et 21 °C ; impédance AC distincte de la résistance DC estimée."
+    },
+    {
+      "id": "energizer-sr44",
+      "title": "Energizer 357 / SR44",
+      "url": "https://data.energizer.com/pdfs/357.pdf",
+      "scope": "Oxyde d'argent 1,55 V, 175 mAh à 6,5 kΩ et 21 °C."
+    },
+    {
+      "id": "rayovac-zinc-air",
+      "title": "Rayovac Premium 675 zinc-air",
+      "url": "https://rayovac.com/wp-content/uploads/2023/06/rov_premium_size_675.pdf",
+      "scope": "Chimie, tension nominale 1,45 V et dépendance à l'air ; capacité et résistance DC du profil estimées."
+    },
+    {
+      "id": "panasonic-primary",
+      "title": "Panasonic — Introduction of Primary Lithium Batteries",
+      "url": "https://energy.panasonic.com/dam/master/pdf/en/material/lithium/Introduction_of_primary_lthium_batteries_EN_240701.pdf",
+      "scope": "Formats CR, tension 3 V et capacités nominales à faible drain jusqu'à 2 V ; dimensions des cellules nues."
+    },
+    {
+      "id": "panasonic-nimh",
+      "title": "Panasonic BK-3MCC — caractéristiques",
+      "url": "https://panasonic.jp/battery/products/BK-3MCC_12/spec.html",
+      "scope": "NiMH AA 1,2 V, capacité minimale 1900 mAh, 14,35 × 50,4 mm ; autres capacités génériques estimées."
+    },
+    {
+      "id": "murata-lithium-ion",
+      "title": "Murata — cellules cylindriques Li-ion et LFP",
+      "url": "https://www.murata.com/en-us/products/batteries/cylindrical",
+      "scope": "Formats 18650/21700, tensions nominales 3,6 V et LFP 3,2 V ; capacités arrondies de profils génériques, sans qualification constructeur."
+    },
+    {
+      "id": "saft-primary",
+      "title": "Saft LS14500 — Li-SOCl2 primaire",
+      "url": "https://saft4u.saft.com/en/download_file/738dfd7b-3131-4e31-8924-401cd9a36bbc/English",
+      "scope": "3,6 V, OCV 3,67 V, 2,6 Ah à 2 mA et 20 °C ; passivation et effets d'impulsion non modélisés."
+    },
+    {
+      "id": "yuasa-lead",
+      "title": "Yuasa NP7-12 — VRLA AGM",
+      "url": "https://www.yuasa.com/uk/np7-12",
+      "scope": "12 V, 7 Ah au régime 20 h, dimensions 151 × 65 × 97,5 mm ; pas de loi de Peukert."
+    },
+    {
+      "id": "ti-adc",
+      "title": "TI ADS1115",
+      "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+      "scope": "Signaux et brochage du circuit ; modèle d'implantation seule."
+    },
+    {
+      "id": "ti-current-monitor",
+      "title": "TI INA219",
+      "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+      "scope": "Signaux et brochage ; modèle d'implantation seule, aucun protocole I2C exécuté."
+    },
+    {
+      "id": "ti-shift-register",
+      "title": "TI SN74HC595",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+      "scope": "Brochage DIP16 et fonction ; registre non simulé."
+    },
+    {
+      "id": "bosch-bme280",
+      "title": "Bosch BME280",
+      "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+      "scope": "Brochage LGA8 et interfaces ; capteur réservé à l'implantation."
+    },
+    {
+      "id": "adi-rtc",
+      "title": "Analog Devices DS3231",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf",
+      "scope": "Brochage SO16, alimentation et entrée pile ; horloge réservée à l'implantation."
+    },
+    {
+      "id": "jst-connectors",
+      "title": "JST PH — connecteurs au pas de 2,00 mm",
+      "url": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+      "scope": "Pas PH de 2,00 mm ; corps, perçages et brochages des connecteurs génériques à qualifier."
+    },
+    {
+      "id": "jst-xh",
+      "title": "JST XH — connecteurs au pas de 2,50 mm",
+      "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "scope": "Pas XH de 2,50 mm, distinct du pas 2,54 mm des barrettes."
+    },
+    {
+      "id": "omron-switches",
+      "title": "Omron D2F — contacts COM/NO/NC",
+      "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf",
+      "scope": "Principe du microrupteur inverseur ; contacts, corps et valeurs du catalogue génériques."
+    },
+    {
+      "id": "ck-switches",
+      "title": "Littelfuse C&K 7000 — interrupteurs à plusieurs pôles et positions",
+      "url": "https://www.littelfuse.com/products/switches/toggle-switches/7000",
+      "scope": "Typologie SPDT/DPDT, positions stables et momentanées ; aucune empreinte ou certification importée."
+    },
+    {
+      "id": "ck-tactile",
+      "title": "Littelfuse C&K PTS645 — poussoirs tactiles",
+      "url": "https://www.ckswitches.com/media/1471/pts645.pdf",
+      "scope": "Principe des contacts tactiles ; affectation A1/A2/B1/B2 propre au modèle générique, à contrôler au multimètre sur la pièce réelle."
+    },
+    {
+      "id": "ck-dip",
+      "title": "Littelfuse — familles DIP, glissières et commutateurs",
+      "url": "https://www.littelfuse.com/assetdocs/littelfuse-ck-dip-bpa-series-datasheet?assetguid=24004277-dde4-425d-ba82-fa9cbf591137",
+      "scope": "Principe des contacts DIP indépendants et numérotation des rangées ; modèles 2/4/8 voies originaux sans qualification commerciale."
+    },
+    {
+      "id": "raspberry-pi-pico",
+      "title": "Raspberry Pi — documentation Pico",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+      "scope": "Brochage et dimensions de Pico RP2040 ; implantation seule, pas de stimulus ESP32 hérité."
+    },
+    {
+      "id": "onsemi-bjt",
+      "title": "onsemi 2N3903 / 2N3904",
+      "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+      "scope": "Principe de gain, saturation et limites BJT ; profils NPN/PNP originaux, brochage générique B/C/E."
+    },
+    {
+      "id": "infineon-mosfet",
+      "title": "Infineon IRLZ44N",
+      "url": "https://www.infineon.com/part/IRLZ44N",
+      "scope": "Distinction seuil VGS(th) et RDS(on) spécifié à une tension de grille donnée ; profils de catalogue génériques."
+    },
+    {
+      "id": "ti-buck",
+      "title": "TI LM2596",
+      "url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+      "scope": "Principe abaisseur et tension de sortie ; modèle moyen original sans découpage ni boucle qualifiée."
+    },
+    {
+      "id": "ti-motor",
+      "title": "TI SLVA321A — Current Recirculation and Decay Modes",
+      "url": "https://www.ti.com/lit/an/slva321a/slva321a.pdf",
+      "scope": "Modèle R/L et FCEM de moteur DC ; constantes électriques et mécaniques des profils estimées."
+    },
+    {
+      "id": "renesas-photoresistor",
+      "title": "Renesas — Connecting a CdS Cell",
+      "url": "https://www.renesas.com/en/document/apn/connecting-cds-cell",
+      "scope": "Résistance en fonction des lux et exposant gamma ; profil empirique original, sans ajustement à un capteur particulier."
+    },
+    {
+      "id": "espressif-devkitc-v4",
+      "title": "Espressif — ESP32-DevKitC V4 Dimensions",
+      "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+      "scope": "Encombrement de la carte, position et pas des rangées de broches."
+    },
+    {
+      "id": "ti-sn65hvd72",
+      "title": "Texas Instruments — SN65HVD72",
+      "url": "https://www.ti.com/lit/ds/symlink/sn65hvd72.pdf",
+      "scope": "Boîtier SOIC D, seuils différentiels et hystérésis du récepteur RS-485."
+    },
+    {
+      "id": "pololu-998",
+      "title": "Pololu — 50:1 Micro Metal Gearmotor HP 6V, article 998",
+      "url": "https://www.pololu.com/product/998/specs",
+      "scope": "Rapport de réduction, dimensions, vitesse et courant à vide, couple et courant de blocage extrapolés à 6 V."
+    },
+    {
+      "id": "energizer-e91",
+      "title": "Energizer — MAX E91, AA alcaline",
+      "url": "https://data.energizer.com/pdfs/E91NA0426.pdf",
+      "scope": "Dimensions et résistance interne typique à neuf. Les paramètres de polarisation du modèle sont estimés."
+    },
+    {
+      "id": "vishay-e-series",
+      "title": "Vishay — Standard Series Values in a Decade",
+      "url": "https://www.vishay.com/docs/28372/e-series.pdf",
+      "scope": "Valeurs préférentielles de la série E24 selon IEC 60063."
+    },
+    {
+      "id": "abracon-ab38t",
+      "title": "Abracon AB38T",
+      "url": "https://abracon.com/Resonators/AB38T.pdf",
+      "scope": "Fréquence sous charge, capacités, ESR, dérive thermique et dessin de la capsule verticale."
+    },
+    {
+      "id": "raspberry-pi-pico-rev3",
+      "title": "Raspberry Pi Pico",
+      "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+      "scope": "Cotes de la carte et des broches de la Pico originale."
+    }
+  ]
+}

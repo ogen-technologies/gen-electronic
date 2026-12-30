@@ -1,0 +1,87 @@
+{
+  "name": "gen-electronic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier local de conception électronique, de simulation et de modélisation 3D.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ogensec/gen-electronic.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "scripts": {
+    "setup": "node scripts/doctor.mjs --preflight && npm ci --include=dev --no-audit --no-fund && npm run contracts && npm run build:core && node scripts/smoke.mjs",
+    "start": "node scripts/desktop.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build:icons": "node scripts/brand.mjs",
+    "build": "npm run contracts && tsc -p apps/desktop/tsconfig.json --noEmit && vite build --config apps/desktop/vite.config.ts",
+    "build:core": "node scripts/cargo.mjs build --locked -p gen-host",
+    "contracts": "node scripts/contracts.mjs",
+    "test": "npm run build:core && node scripts/cad.mjs --for-tests && node scripts/cargo.mjs test --locked --workspace && node --experimental-strip-types --test --test-isolation=none tests/*.test.mjs",
+    "test:dev": "npm run build:core && playwright test dev.spec.mjs",
+    "test:e2e": "npm run build:core && node scripts/cad.mjs --for-tests && node scripts/structural.mjs --for-tests && npm run build && playwright test",
+    "test:desktop": "node scripts/desktop.mjs --smoke-test",
+    "check:desktop": "tsc -p apps/electron/tsconfig.json",
+    "check": "npm run build && npm run check:desktop && npm test && node scripts/cargo.mjs fmt --all -- --check",
+    "doctor": "node scripts/doctor.mjs",
+    "clean": "node scripts/clean.mjs",
+    "desktop": "node scripts/desktop.mjs",
+    "desktop:tauri": "node scripts/cargo.mjs run --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "build:linux": "node scripts/linux.mjs",
+    "format:rust": "node scripts/cargo.mjs fmt --all",
+    "format": "prettier --write apps/desktop/src apps/desktop/index.html apps/desktop/public/startup.* apps/electron scripts tests playwright.config.mjs && npm run format:rust",
+    "verify:native": "npm run build:core && node tests/native/verify.mjs",
+    "verify:pcb": "npm run build:core && node tests/native/pcb.mjs",
+    "verify:pcb:dense": "npm run build:core && node tests/native/pcb-dense.mjs",
+    "build:native": "node scripts/native.mjs",
+    "verify:esp32": "npm run build:core && node tests/native/laboratory-esp32.mjs",
+    "verify:world": "npm run build:core && node tests/native/world-peripherals.mjs",
+    "verify:assistant": "node scripts/verify-assistant.mjs",
+    "verify:assistant:extended": "node scripts/verify-assistant-extended.mjs",
+    "verify:assistant:report": "node scripts/assistant/report.mjs",
+    "verify:machine": "npm run build:core && node scripts/native.mjs && node scripts/cad.mjs && node tests/native/machine.mjs",
+    "build:structural": "node scripts/structural.mjs",
+    "build:cad": "node scripts/cad.mjs",
+    "build:windows": "node scripts/windows.mjs",
+    "verify:viewport": "node tests/native/viewport.mjs",
+    "verify:industrial": "npm run build:core && node scripts/cad.mjs && node tests/native/industrial.mjs",
+    "verify:release": "node scripts/qualification.mjs",
+    "build:sdk-kit": "node scripts/sdk-kit.mjs",
+    "verify:assistant:assembly": "npm run build:core && node tests/native/assistant-assembly.mjs",
+    "verify:multiphysics": "npm run build:core && npm run build:structural && node tests/native/physical-models.mjs && node tests/native/structural.mjs",
+    "verify:registers": "npm run build:core && node tests/native/register-peripherals.mjs",
+    "verify:catalog": "node scripts/release/catalog-coverage.mjs",
+    "verify:models": "node scripts/release/model-evidence.mjs",
+    "qualify:source": "node scripts/release/check-source.mjs",
+    "qualify:install": "node scripts/release/install.mjs",
+    "qualify:desktop": "node scripts/release/check-desktop.mjs",
+    "build:engines": "node scripts/native.mjs && node scripts/cad.mjs && node scripts/structural.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.185.1",
+    "zustand": "5.0.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.2.18",
+    "@types/three": "0.185.0",
+    "electron": "44.9.3",
+    "prettier": "3.6.2",
+    "resedit": "3.1.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "license": "Apache-2.0"
+}

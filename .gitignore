@@ -1,0 +1,31 @@
+node_modules
+dist/
+target
+.tooling/
+.data/
+test-results/
+playwright-report/
+*.log
+*.tmp
+.DS_Store
+/release/
+__pycache__/
+
+# Local configuration, credentials and signing material
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+/.aws/
+/.codex/
+/.agents/
+
+# Workbench documents and local editor state
+*.genelec
+*.genelec.json
+.idea/
+.vscode/
+Thumbs.db

@@ -1,0 +1,5310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/ProjectSnapshot",
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "WorldEnvironment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "irradiance": {
+          "type": "number"
+        },
+        "rain": {
+          "type": "number"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "evaporation": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "irradiance",
+        "rain",
+        "temperature",
+        "evaporation"
+      ]
+    },
+    "WorldObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "size": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "tiltX": {
+          "type": "number"
+        },
+        "tiltZ": {
+          "type": "number"
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "initial": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "position",
+        "size",
+        "rotation",
+        "tiltX",
+        "tiltZ",
+        "capacity",
+        "initial"
+      ]
+    },
+    "WorldPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drives": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "yaw",
+        "pitch"
+      ]
+    },
+    "WaterLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "actuator": {
+          "type": "string"
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "actuator"
+      ]
+    },
+    "WorldScene": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorldObject"
+          }
+        },
+        "placements": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/WorldPlacement"
+          }
+        },
+        "waterLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WaterLink"
+          }
+        },
+        "environment": {
+          "$ref": "#/$defs/WorldEnvironment"
+        }
+      },
+      "required": [
+        "objects",
+        "placements",
+        "waterLinks",
+        "environment"
+      ]
+    },
+    "PeripheralReading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "text": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pixels": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "pixels",
+        "width",
+        "height",
+        "metrics"
+      ]
+    },
+    "WorldObjectReading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "overflow": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "rotation",
+        "amount",
+        "overflow"
+      ]
+    },
+    "WorldFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorldObjectReading"
+          }
+        },
+        "devices": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PeripheralReading"
+          }
+        },
+        "environment": {
+          "$ref": "#/$defs/WorldEnvironment"
+        }
+      },
+      "required": [
+        "objects",
+        "devices",
+        "environment"
+      ]
+    },
+    "Point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ]
+    },
+    "PadGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "drill": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "shape"
+      ]
+    },
+    "EvidenceLevel": {
+      "type": "string",
+      "enum": [
+        "estimated",
+        "datasheet",
+        "measured"
+      ]
+    },
+    "ParameterRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ]
+    },
+    "ModelEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/EvidenceLevel"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "modelRevision": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/ParameterRange"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ParameterRange"
+          }
+        },
+        "maximumError": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "level",
+        "reference",
+        "modelRevision",
+        "conditions",
+        "unit",
+        "range",
+        "parameters"
+      ]
+    },
+    "ComponentEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "electrical": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thermal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mechanical": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": []
+    },
+    "PinDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pad": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PadGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "role"
+      ]
+    },
+    "ParameterSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "initial": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "unit",
+        "min",
+        "max",
+        "initial"
+      ]
+    },
+    "ThermalModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resistance": {
+          "type": "number"
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "maxTemperature": {
+          "type": "number"
+        },
+        "fidelity": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resistance",
+        "capacity",
+        "maxTemperature",
+        "fidelity"
+      ]
+    },
+    "ComponentDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "package": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PackageProfile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qualification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComponentEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "packageName": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PinDefinition"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParameterSpec"
+          }
+        },
+        "thermal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermalModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "electricalModel": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "kind",
+        "packageName",
+        "color",
+        "width",
+        "depth",
+        "height",
+        "pins",
+        "parameters",
+        "electricalModel",
+        "source",
+        "license"
+      ]
+    },
+    "PackageProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "surfaceMount": {
+          "type": "boolean"
+        },
+        "standoffMm": {
+          "type": "number"
+        },
+        "manufacturerPart": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DatasheetDatum"
+          }
+        }
+      },
+      "required": [
+        "family",
+        "surfaceMount",
+        "standoffMm",
+        "data"
+      ]
+    },
+    "DatasheetDatum": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatumBasis"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "nominal": {
+          "type": "number"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "quantity",
+        "unit",
+        "nominal",
+        "source",
+        "conditions"
+      ]
+    },
+    "DatumBasis": {
+      "type": "string",
+      "enum": [
+        "family",
+        "preferredValue"
+      ]
+    },
+    "ComponentInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "placementLocked": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "definitionId": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "definitionId",
+        "reference",
+        "position",
+        "rotation",
+        "values"
+      ]
+    },
+    "PinRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string"
+        },
+        "pinId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "componentId",
+        "pinId"
+      ]
+    },
+    "Net": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PinRef"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "nodes"
+      ]
+    },
+    "Trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "netId": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Point"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "layer",
+        "width",
+        "points"
+      ]
+    },
+    "Via": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "netId": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "drill": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "position",
+        "diameter",
+        "drill"
+      ]
+    },
+    "SymbolPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Point"
+        },
+        "rotation": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "rotation"
+      ]
+    },
+    "SymbolPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point"
+        },
+        "orientation": {
+          "type": "number"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position",
+        "orientation",
+        "role"
+      ]
+    },
+    "SymbolGraphic": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "line"
+            },
+            "from": {
+              "$ref": "#/$defs/Point"
+            },
+            "to": {
+              "$ref": "#/$defs/Point"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "polyline"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "points"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "circle"
+            },
+            "center": {
+              "$ref": "#/$defs/Point"
+            },
+            "radius": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "center",
+            "radius"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "rectangle"
+            },
+            "from": {
+              "$ref": "#/$defs/Point"
+            },
+            "to": {
+              "$ref": "#/$defs/Point"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to"
+          ]
+        }
+      ]
+    },
+    "SymbolDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SymbolPin"
+          }
+        },
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SymbolGraphic"
+          }
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "pins",
+        "graphics"
+      ]
+    },
+    "ThermalLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "resistance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "resistance"
+      ]
+    },
+    "Board": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thermalStack": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermalStack"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "thickness": {
+          "type": "number"
+        },
+        "layers": {
+          "type": "integer"
+        },
+        "clearance": {
+          "type": "number"
+        },
+        "minTraceWidth": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "thickness",
+        "layers",
+        "clearance",
+        "minTraceWidth"
+      ]
+    },
+    "ThermalStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "copperUm": {
+          "type": "number"
+        },
+        "substrateConductivity": {
+          "type": "number"
+        },
+        "volumetricCapacity": {
+          "type": "number"
+        },
+        "convection": {
+          "type": "number"
+        },
+        "cellMm": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "copperUm",
+        "substrateConductivity",
+        "volumetricCapacity",
+        "convection",
+        "cellMm"
+      ]
+    },
+    "FirmwareSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "filename",
+        "source"
+      ]
+    },
+    "SimulationSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "type": "number"
+        },
+        "ambient": {
+          "type": "number"
+        },
+        "duty": {
+          "type": "number"
+        },
+        "frequency": {
+          "type": "number"
+        },
+        "fault": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "maxTimeStep": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "duration",
+        "ambient",
+        "duty",
+        "frequency",
+        "fault",
+        "mode"
+      ]
+    },
+    "BoardDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "board": {
+          "$ref": "#/$defs/Board"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentInstance"
+          }
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentDefinition"
+          }
+        },
+        "nets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Net"
+          }
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Trace"
+          }
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Via"
+          }
+        },
+        "schematic": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SymbolPlacement"
+          }
+        },
+        "thermalLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ThermalLink"
+          }
+        },
+        "firmware": {
+          "$ref": "#/$defs/FirmwareSource"
+        },
+        "simulationSettings": {
+          "$ref": "#/$defs/SimulationSettings"
+        },
+        "simulationRecipe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SimulationRecipe"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "world": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorldScene"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "board",
+        "components",
+        "definitions",
+        "nets",
+        "traces",
+        "vias",
+        "schematic",
+        "thermalLinks",
+        "firmware",
+        "simulationSettings"
+      ]
+    },
+    "BoardMount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "program": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FirmwareSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "designId": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Vector3"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "designId",
+        "position",
+        "rotation"
+      ]
+    },
+    "Terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instanceId": {
+          "type": "string"
+        },
+        "componentId": {
+          "type": "string"
+        },
+        "pinId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instanceId",
+        "componentId",
+        "pinId"
+      ]
+    },
+    "Conductor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/Terminal"
+        },
+        "to": {
+          "$ref": "#/$defs/Terminal"
+        },
+        "via": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vector3"
+          }
+        },
+        "lengthMm": {
+          "type": "number"
+        },
+        "sectionMm2": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "from",
+        "to",
+        "via",
+        "lengthMm",
+        "sectionMm2"
+      ]
+    },
+    "SketchFeature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Point"
+          }
+        },
+        "center": {
+          "$ref": "#/$defs/Point"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "base": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "operation",
+        "profile",
+        "center",
+        "radius",
+        "base",
+        "depth"
+      ]
+    },
+    "GuidedJoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pinionRadiusMm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "axis": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "travel": {
+          "type": "number"
+        },
+        "inertia": {
+          "type": "number"
+        },
+        "friction": {
+          "type": "number"
+        },
+        "drive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Terminal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sensor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Terminal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "axis",
+        "travel",
+        "inertia",
+        "friction"
+      ]
+    },
+    "AssemblyPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stepSource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SketchFeature"
+          }
+        },
+        "joint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GuidedJoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position",
+        "rotation",
+        "features"
+      ]
+    },
+    "MachinePlant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bodies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlantBody"
+          }
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlantAxis"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlantStep"
+          }
+        },
+        "robotChain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toolOffset": {
+          "$ref": "#/$defs/Vector3"
+        }
+      },
+      "required": [
+        "bodies",
+        "axes",
+        "steps",
+        "robotChain",
+        "toolOffset"
+      ]
+    },
+    "PlantBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "partId": {
+          "type": "string"
+        },
+        "massKg": {
+          "type": "number"
+        },
+        "friction": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "partId",
+        "massKg",
+        "friction"
+      ]
+    },
+    "PlantAxis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "partId": {
+          "type": "string"
+        },
+        "enablePin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Terminal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drive": {
+          "$ref": "#/$defs/PlantDrive"
+        }
+      },
+      "required": [
+        "partId",
+        "drive"
+      ]
+    },
+    "PlantDrive": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "servo"
+            },
+            "stiffness": {
+              "type": "number"
+            },
+            "damping": {
+              "type": "number"
+            },
+            "maxEffort": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "stiffness",
+            "damping",
+            "maxEffort"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "cylinder"
+            },
+            "boreMm": {
+              "type": "number"
+            },
+            "rodMm": {
+              "type": "number"
+            },
+            "deadCm3": {
+              "type": "number"
+            },
+            "supplyBar": {
+              "type": "number"
+            },
+            "orificeMm2": {
+              "type": "number"
+            },
+            "leakMm2": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "boreMm",
+            "rodMm",
+            "deadCm3",
+            "supplyBar",
+            "orificeMm2",
+            "leakMm2"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "belt"
+            },
+            "speedMmS": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "speedMmS"
+          ]
+        }
+      ]
+    },
+    "PlantStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "partId": {
+          "type": "string"
+        },
+        "demand": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "partId",
+        "demand"
+      ]
+    },
+    "MeasuredPose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Vector3"
+        }
+      },
+      "required": [
+        "position",
+        "rotation"
+      ]
+    },
+    "MachineAssembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qualification": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/ModelEvidence"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MachinePlant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssemblyPart"
+          }
+        },
+        "active": {
+          "type": "string"
+        },
+        "activeName": {
+          "type": "string"
+        },
+        "designs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoardDesign"
+          }
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoardMount"
+          }
+        },
+        "wires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conductor"
+          }
+        }
+      },
+      "required": [
+        "parts",
+        "active",
+        "activeName",
+        "designs",
+        "mounts",
+        "wires"
+      ]
+    },
+    "ProjectSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assembly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MachineAssembly"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "board": {
+          "$ref": "#/$defs/Board"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentInstance"
+          }
+        },
+        "nets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Net"
+          }
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Trace"
+          }
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Via"
+          }
+        },
+        "schematic": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SymbolPlacement"
+          }
+        },
+        "thermalLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ThermalLink"
+          }
+        },
+        "firmware": {
+          "$ref": "#/$defs/FirmwareSource"
+        },
+        "simulationSettings": {
+          "$ref": "#/$defs/SimulationSettings"
+        },
+        "simulationRecipe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SimulationRecipe"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "world": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorldScene"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentDefinition"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "name",
+        "revision",
+        "board",
+        "components",
+        "nets",
+        "traces",
+        "vias",
+        "schematic",
+        "thermalLinks",
+        "firmware",
+        "simulationSettings",
+        "definitions"
+      ]
+    },
+    "DesignIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "inputVoltage": {
+          "type": "number"
+        },
+        "loadCurrent": {
+          "type": "number"
+        },
+        "boardWidth": {
+          "type": "number"
+        },
+        "boardHeight": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "template",
+        "inputVoltage",
+        "loadCurrent",
+        "boardWidth",
+        "boardHeight"
+      ]
+    },
+    "ProjectStart": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "blank"
+            },
+            "name": {
+              "type": "string"
+            },
+            "boardWidth": {
+              "type": "number"
+            },
+            "boardHeight": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "name",
+            "boardWidth",
+            "boardHeight"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "example"
+            },
+            "intent": {
+              "$ref": "#/$defs/DesignIntent"
+            }
+          },
+          "required": [
+            "type",
+            "intent"
+          ]
+        }
+      ]
+    },
+    "CreateProjectRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/ProjectStart"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "id",
+        "start"
+      ]
+    },
+    "ProjectCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "upgradeModels"
+            },
+            "definitionIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "thermal": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "definitionIds",
+            "thermal"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setThermalStack"
+            },
+            "stack": {
+              "$ref": "#/$defs/ThermalStack"
+            }
+          },
+          "required": [
+            "type",
+            "stack"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setMachineDemand"
+            },
+            "partId": {
+              "type": "string"
+            },
+            "time": {
+              "type": "number"
+            },
+            "demand": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "partId",
+            "time",
+            "demand"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setMountProgram"
+            },
+            "instanceId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "instanceId",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setAssemblyPose"
+            },
+            "id": {
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Vector3"
+            },
+            "rotation": {
+              "$ref": "#/$defs/Vector3"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "position",
+            "rotation"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setAssembly"
+            },
+            "assembly": {
+              "$ref": "#/$defs/MachineAssembly"
+            }
+          },
+          "required": [
+            "type",
+            "assembly"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "editBoardDesign"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "addComponent"
+            },
+            "definitionId": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "definitionId",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "insertComponent"
+            },
+            "definitionId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "definitionId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setPlacementLock"
+            },
+            "id": {
+              "type": "string"
+            },
+            "locked": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "locked"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "moveComponent"
+            },
+            "id": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setComponentPose"
+            },
+            "id": {
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Point"
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "position",
+            "rotation"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "translateSelection"
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dx": {
+              "type": "number"
+            },
+            "dy": {
+              "type": "number"
+            },
+            "schematic": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "ids",
+            "dx",
+            "dy",
+            "schematic"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "rotateSelection"
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "schematic": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "ids",
+            "schematic"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "deleteSelection"
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "ids"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "duplicateSelection"
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dx": {
+              "type": "number"
+            },
+            "dy": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "ids",
+            "dx",
+            "dy"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "moveSymbol"
+            },
+            "id": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "rotateSymbol"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "rotateComponent"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setParameter"
+            },
+            "id": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "key",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "deleteComponent"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "connectPins"
+            },
+            "from": {
+              "$ref": "#/$defs/PinRef"
+            },
+            "to": {
+              "$ref": "#/$defs/PinRef"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "disconnectPin"
+            },
+            "pin": {
+              "$ref": "#/$defs/PinRef"
+            }
+          },
+          "required": [
+            "type",
+            "pin"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "renameNet"
+            },
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "renameProject"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setBoard"
+            },
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "width",
+            "height"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setFirmware"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setSimulation"
+            },
+            "settings": {
+              "$ref": "#/$defs/SimulationSettings"
+            }
+          },
+          "required": [
+            "type",
+            "settings"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setSimulationRecipe"
+            },
+            "recipe": {
+              "$ref": "#/$defs/SimulationRecipe"
+            }
+          },
+          "required": [
+            "type",
+            "recipe"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setWorld"
+            },
+            "world": {
+              "$ref": "#/$defs/WorldScene"
+            }
+          },
+          "required": [
+            "type",
+            "world"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "addTrace"
+            },
+            "netId": {
+              "type": "string"
+            },
+            "layer": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "netId",
+            "layer",
+            "width",
+            "points"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "deleteTrace"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "addVia"
+            },
+            "netId": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "diameter": {
+              "type": "number"
+            },
+            "drill": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "netId",
+            "x",
+            "y",
+            "diameter",
+            "drill"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "deleteVia"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "addThermalLink"
+            },
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            },
+            "resistance": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to",
+            "resistance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "deleteThermalLink"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clearRouting"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "replaceRouting"
+            },
+            "traces": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Trace"
+              }
+            },
+            "vias": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Via"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "traces",
+            "vias"
+          ]
+        }
+      ]
+    },
+    "ChangeProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "batch": {
+          "$ref": "#/$defs/CommandBatch"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "title",
+        "explanation",
+        "batch",
+        "changes",
+        "diagnostics",
+        "warnings"
+      ]
+    },
+    "AssistantStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "localOnly": {
+          "type": "boolean"
+        },
+        "configured": {
+          "type": "boolean"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverContext": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "localOnly",
+        "configured",
+        "detail"
+      ]
+    },
+    "AssistantMode": {
+      "type": "string",
+      "enum": [
+        "help",
+        "design"
+      ]
+    },
+    "AssistantTarget": {
+      "type": "string",
+      "enum": [
+        "assembly",
+        "currentProject",
+        "newBoard"
+      ]
+    },
+    "AssistantRole": {
+      "type": "string",
+      "enum": [
+        "user",
+        "assistant"
+      ]
+    },
+    "AssistantTurn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/AssistantRole"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ]
+    },
+    "AssistantRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/AssistantMode"
+        },
+        "target": {
+          "$ref": "#/$defs/AssistantTarget"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssistantTurn"
+          }
+        },
+        "view": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "prompt",
+        "mode",
+        "target",
+        "history"
+      ]
+    },
+    "AssistantAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProjectCommand"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "commands"
+      ]
+    },
+    "DesignReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "proposals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChangeProposal"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "summary",
+        "diagnostics",
+        "proposals",
+        "warnings"
+      ]
+    },
+    "ProposalApplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/SessionView"
+        },
+        "auditWarning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "session"
+      ]
+    },
+    "CommandBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProjectCommand"
+          }
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "commands"
+      ]
+    },
+    "Diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "componentId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "title",
+        "message"
+      ]
+    },
+    "EvidenceStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/EvidenceLevel"
+        },
+        "outsideRange": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "level",
+        "outsideRange"
+      ]
+    },
+    "SessionView": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "airwires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Airwire"
+          }
+        },
+        "openCopper": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OpenCopper"
+          }
+        },
+        "silkscreens": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/Point"
+            }
+          }
+        },
+        "schematicWires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicWire"
+          }
+        },
+        "schematicBounds": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "placementLocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "copperAnchors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qualification": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/EvidenceStatus"
+            }
+          }
+        },
+        "project": {
+          "$ref": "#/$defs/ProjectSnapshot"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "canUndo": {
+          "type": "boolean"
+        },
+        "canRedo": {
+          "type": "boolean"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "symbols": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SymbolDefinition"
+          }
+        }
+      },
+      "required": [
+        "airwires",
+        "openCopper",
+        "silkscreens",
+        "schematicWires",
+        "schematicBounds",
+        "placementLocks",
+        "copperAnchors",
+        "qualification",
+        "project",
+        "diagnostics",
+        "canUndo",
+        "canRedo",
+        "dirty",
+        "symbols"
+      ]
+    },
+    "Bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/Point"
+        },
+        "max": {
+          "$ref": "#/$defs/Point"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    },
+    "SchematicWire": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "netId": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/PinRef"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PinRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Point"
+          }
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "netId",
+        "from",
+        "points"
+      ]
+    },
+    "Airwire": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "netId": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/PinRef"
+        },
+        "to": {
+          "$ref": "#/$defs/PinRef"
+        }
+      },
+      "required": [
+        "netId",
+        "from",
+        "to"
+      ]
+    },
+    "OpenCopper": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "via": {
+          "type": "boolean"
+        },
+        "netId": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "via",
+        "netId",
+        "position"
+      ]
+    },
+    "PcbLayoutMode": {
+      "type": "string",
+      "enum": [
+        "combined",
+        "placement",
+        "routing"
+      ]
+    },
+    "CopperPolicy": {
+      "type": "string",
+      "enum": [
+        "preserve",
+        "reroute"
+      ]
+    },
+    "PcbLayoutRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/PcbLayoutMode"
+        },
+        "copper": {
+          "$ref": "#/$defs/CopperPolicy"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "mode",
+        "copper"
+      ]
+    },
+    "ApplyPcbLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "previewId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "previewId"
+      ]
+    },
+    "CopperImpact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traces": {
+          "type": "integer"
+        },
+        "vias": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "traces",
+        "vias"
+      ]
+    },
+    "PcbMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "integer"
+        },
+        "unroutedNets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missingConnections": {
+          "type": "integer"
+        },
+        "airwireLengthMm": {
+          "type": "number"
+        },
+        "lengthMm": {
+          "type": "number"
+        },
+        "vias": {
+          "type": "integer"
+        },
+        "bends": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "errors",
+        "unroutedNets",
+        "missingConnections",
+        "airwireLengthMm",
+        "lengthMm",
+        "vias",
+        "bends"
+      ]
+    },
+    "PcbPose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point"
+        },
+        "rotation": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "rotation"
+      ]
+    },
+    "PcbLayoutPreview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "boardId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/PcbLayoutMode"
+        },
+        "copper": {
+          "$ref": "#/$defs/CopperPolicy"
+        },
+        "before": {
+          "$ref": "#/$defs/PcbMetrics"
+        },
+        "after": {
+          "$ref": "#/$defs/PcbMetrics"
+        },
+        "poses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbPose"
+          }
+        },
+        "silkscreen": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Point"
+          }
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Trace"
+          }
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Via"
+          }
+        },
+        "airwires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Airwire"
+          }
+        },
+        "openCopper": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OpenCopper"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "applicable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "boardId",
+        "revision",
+        "mode",
+        "copper",
+        "before",
+        "after",
+        "poses",
+        "silkscreen",
+        "traces",
+        "vias",
+        "airwires",
+        "openCopper",
+        "diagnostics",
+        "warnings",
+        "applicable"
+      ]
+    },
+    "ComponentReading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thermalAvailable": {
+          "type": "boolean"
+        },
+        "terminalCurrents": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "current": {
+          "type": "number"
+        },
+        "voltage": {
+          "type": "number"
+        },
+        "power": {
+          "type": "number"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "state": {
+          "type": "string"
+        },
+        "angularVelocity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateOfCharge": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "thermalAvailable",
+        "terminalCurrents",
+        "current",
+        "voltage",
+        "power",
+        "temperature",
+        "state"
+      ]
+    },
+    "SimulationSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boardField": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoardTemperature"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ambient": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time": {
+          "type": "number"
+        },
+        "readings": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ComponentReading"
+          }
+        },
+        "nodes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "world": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorldFrame"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "time",
+        "readings",
+        "nodes"
+      ]
+    },
+    "BoardTemperature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "integer"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "columns",
+        "rows",
+        "layers"
+      ]
+    },
+    "SimulationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "componentId": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "componentId",
+        "kind",
+        "message"
+      ]
+    },
+    "SimulationRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qualification": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/EvidenceStatus"
+            }
+          }
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "engine": {
+          "type": "string"
+        },
+        "fidelity": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationSample"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationEvent"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "qualification",
+        "revision",
+        "engine",
+        "fidelity",
+        "duration",
+        "samples",
+        "events",
+        "warnings",
+        "steps"
+      ]
+    },
+    "Probe": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "component"
+            },
+            "componentId": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "componentId",
+            "quantity"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "voltage"
+            },
+            "positive": {
+              "type": "string"
+            },
+            "negative": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "positive",
+            "negative"
+          ]
+        }
+      ]
+    },
+    "ProbeStatistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "finalValue": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "rms": {
+          "type": "number"
+        },
+        "peakTime": {
+          "type": "number"
+        },
+        "startTime": {
+          "type": "number"
+        },
+        "endTime": {
+          "type": "number"
+        },
+        "samples": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum",
+        "finalValue",
+        "mean",
+        "rms",
+        "peakTime",
+        "startTime",
+        "endTime",
+        "samples"
+      ]
+    },
+    "ToleranceParameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "percent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "componentId",
+        "key",
+        "percent"
+      ]
+    },
+    "StudyPlan": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "sweep"
+            },
+            "componentId": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            },
+            "scale": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "componentId",
+            "key",
+            "from",
+            "to",
+            "scale"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "tolerance"
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ToleranceParameter"
+              }
+            },
+            "seed": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "parameters",
+            "seed"
+          ]
+        }
+      ]
+    },
+    "StudyRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "plan": {
+          "$ref": "#/$defs/StudyPlan"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "probe": {
+          "$ref": "#/$defs/Probe"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "windowStart": {
+          "type": "number"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings": {
+          "$ref": "#/$defs/SimulationSettings"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "plan",
+        "points",
+        "probe",
+        "metric",
+        "windowStart",
+        "settings"
+      ]
+    },
+    "StudyValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "componentId",
+        "reference",
+        "key",
+        "unit",
+        "value"
+      ]
+    },
+    "StudyPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StudyValue"
+          }
+        },
+        "statistics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProbeStatistics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measured": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events": {
+          "type": "integer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "values",
+        "events"
+      ]
+    },
+    "StudyDistribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "standardDeviation": {
+          "type": "number"
+        },
+        "p05": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "p95": {
+          "type": "number"
+        },
+        "accepted": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum",
+        "mean",
+        "standardDeviation",
+        "p05",
+        "median",
+        "p95",
+        "accepted",
+        "failed"
+      ]
+    },
+    "StudyResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "projectName": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "request": {
+          "$ref": "#/$defs/StudyRequest"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "nominal": {
+          "$ref": "#/$defs/ProbeStatistics"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StudyPoint"
+          }
+        },
+        "distribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudyDistribution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "projectName",
+        "revision",
+        "request",
+        "unit",
+        "nominal",
+        "points",
+        "steps",
+        "warnings"
+      ]
+    },
+    "EngineStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "available",
+        "detail"
+      ]
+    },
+    "ExportFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "content"
+      ]
+    },
+    "ExportBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExportFile"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "files",
+        "warnings"
+      ]
+    },
+    "ToolResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "output": {
+          "type": "string"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "success",
+        "output",
+        "artifacts"
+      ]
+    },
+    "FailureProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "exposure": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "temperature",
+        "exposure",
+        "source"
+      ]
+    },
+    "PhysicsProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "estimated": {
+          "type": "boolean"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FailureProfile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "model",
+        "source",
+        "estimated",
+        "parameters"
+      ]
+    },
+    "TimedValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "value"
+      ]
+    },
+    "SourceWaveform": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "constant"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "sine"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "amplitude": {
+              "type": "number"
+            },
+            "frequency": {
+              "type": "number"
+            },
+            "phase": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "offset",
+            "amplitude",
+            "frequency",
+            "phase"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "pulse"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "frequency": {
+              "type": "number"
+            },
+            "duty": {
+              "type": "number"
+            },
+            "rise": {
+              "type": "number"
+            },
+            "fall": {
+              "type": "number"
+            },
+            "delay": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "low",
+            "high",
+            "frequency",
+            "duty",
+            "rise",
+            "fall",
+            "delay"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "piecewise"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TimedValue"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "points"
+          ]
+        }
+      ]
+    },
+    "SimulationStimulus": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "moveObject"
+            },
+            "time": {
+              "type": "number"
+            },
+            "objectId": {
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Vector3"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "objectId",
+            "position"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "environment"
+            },
+            "time": {
+              "type": "number"
+            },
+            "environment": {
+              "$ref": "#/$defs/WorldEnvironment"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "environment"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "bench"
+            },
+            "time": {
+              "type": "number"
+            },
+            "duty": {
+              "type": "number"
+            },
+            "frequency": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "duty",
+            "frequency"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "parameter"
+            },
+            "time": {
+              "type": "number"
+            },
+            "componentId": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "componentId",
+            "key",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "ambient"
+            },
+            "time": {
+              "type": "number"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "fault"
+            },
+            "time": {
+              "type": "number"
+            },
+            "componentId": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "componentId",
+            "kind",
+            "enabled"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "source"
+            },
+            "time": {
+              "type": "number"
+            },
+            "componentId": {
+              "type": "string"
+            },
+            "waveform": {
+              "$ref": "#/$defs/SourceWaveform"
+            }
+          },
+          "required": [
+            "type",
+            "time",
+            "componentId",
+            "waveform"
+          ]
+        }
+      ]
+    },
+    "FirmwareBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "componentId",
+        "mode",
+        "target"
+      ]
+    },
+    "SimulationRecipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stimuli": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationStimulus"
+          }
+        },
+        "physics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PhysicsProfile"
+          }
+        },
+        "firmware": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FirmwareBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Probe"
+          }
+        },
+        "speed": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "stimuli",
+        "physics",
+        "probes",
+        "speed"
+      ]
+    },
+    "SimulationFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "sample": {
+          "$ref": "#/$defs/SimulationSample"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "settings": {
+          "$ref": "#/$defs/SimulationSettings"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationEvent"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "wallTime": {
+          "type": "number"
+        },
+        "firmware": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FirmwareTelemetry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sessionId",
+        "sequence",
+        "revision",
+        "status",
+        "sample",
+        "parameters",
+        "settings",
+        "events",
+        "warnings",
+        "steps",
+        "speed",
+        "wallTime"
+      ]
+    },
+    "SimulationControl": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "pause"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "probes"
+            },
+            "probes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Probe"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "probes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "resume"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "step"
+            },
+            "seconds": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "seconds"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "stop"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "reset"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "input"
+            },
+            "stimulus": {
+              "$ref": "#/$defs/SimulationStimulus"
+            }
+          },
+          "required": [
+            "type",
+            "stimulus"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "speed"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ]
+        }
+      ]
+    },
+    "TracePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "value"
+      ]
+    },
+    "TraceSeries": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "probe": {
+          "$ref": "#/$defs/Probe"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TracePoint"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "rms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "probe",
+        "points",
+        "unit",
+        "minimum",
+        "maximum",
+        "mean",
+        "rms"
+      ]
+    },
+    "SimulationTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TraceSeries"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationEvent"
+          }
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sessionId",
+        "revision",
+        "start",
+        "end",
+        "series",
+        "events",
+        "complete"
+      ]
+    },
+    "FirmwareTelemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "virtualTime": {
+          "type": "number"
+        },
+        "uart": {
+          "type": "string"
+        },
+        "ioEvents": {
+          "type": "integer"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "target",
+        "virtualTime",
+        "uart",
+        "ioEvents",
+        "limitations"
+      ]
+    },
+    "WireMeasurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "type": "number"
+        },
+        "drop": {
+          "type": "number"
+        },
+        "loss": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "current",
+        "drop",
+        "loss"
+      ]
+    },
+    "ElectricalMeasurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "voltage": {
+          "type": "number"
+        },
+        "current": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "voltage",
+        "current"
+      ]
+    },
+    "MachineSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "electrical": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ElectricalMeasurement"
+          }
+        },
+        "poses": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/MeasuredPose"
+          }
+        },
+        "signals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "time": {
+          "type": "number"
+        },
+        "temperatures": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "positions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "wires": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/WireMeasurement"
+          }
+        }
+      },
+      "required": [
+        "electrical",
+        "poses",
+        "signals",
+        "time",
+        "temperatures",
+        "positions",
+        "wires"
+      ]
+    },
+    "BusFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          }
+        },
+        "crc": {
+          "type": "boolean"
+        },
+        "delivered": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "time",
+        "instance",
+        "bytes",
+        "crc",
+        "delivered"
+      ]
+    },
+    "MachineConsole": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instance",
+        "text"
+      ]
+    },
+    "MachineReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recording": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MachineSample"
+          }
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BusFrame"
+          }
+        },
+        "consoles": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/MachineConsole"
+          }
+        },
+        "dropped": {
+          "type": "integer"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "recording",
+        "revision",
+        "duration",
+        "samples",
+        "frames",
+        "consoles",
+        "dropped",
+        "steps",
+        "notes"
+      ]
+    }
+  }
+}

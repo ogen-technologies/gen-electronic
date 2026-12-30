@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-genelectronic-project">
+    <comment>Gen Electronic project</comment>
+    <comment xml:lang="fr">Projet Gen Electronic</comment>
+    <icon name="com.genelectronic.studio"/>
+    <glob pattern="*.genelec"/>
+  </mime-type>
+</mime-info>

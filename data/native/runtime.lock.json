@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "platform": "linux-x64",
+  "qemuSourceCommit": "e39508f79cb0681bbe15cfcebd40a3f45cdc3c48",
+  "archives": [
+    {
+      "name": "arduino-cli",
+      "url": "https://github.com/arduino/arduino-cli/releases/download/v1.6.0/arduino-cli_1.6.0_Linux_64bit.tar.gz",
+      "checksum": "321ee249f44c78053234fec0f36101092bc6021bf24939e15e0cc2449c5ed250",
+      "size": 20111675
+    },
+    {
+      "name": "picsimlab",
+      "url": "https://github.com/lcgamboa/picsimlab/releases/download/v0.9.3/PICSimLab_0.9.3_260920_Ubuntu_22.04.5_LTS_amd64.deb",
+      "checksum": "1862c3e78e99d427b854083d7ce1ab4a3e86023348150bdb695bc381f72921f1",
+      "size": 11754202
+    },
+    {
+      "name": "libfdt",
+      "url": "https://codeload.github.com/dgibson/dtc/tar.gz/refs/tags/v1.7.2",
+      "checksum": "8f1486962f093f28a2f79f01c1fd82f144ef640ceabe555536d43362212ceb7c",
+      "size": 217129
+    },
+    {
+      "name": "ngspice",
+      "url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47.tar.gz/download",
+      "checksum": "894e649651f1838a14095e5a5439e7d3aa63e87ede14d283173fda4fcdef675f",
+      "size": 13105136
+    },
+    {
+      "name": "qemu-source",
+      "url": "https://codeload.github.com/lcgamboa/qemu/tar.gz/e39508f79cb0681bbe15cfcebd40a3f45cdc3c48",
+      "checksum": "a5abc293865f35c88139393349a588cf8b560668a315f722070dfc4bfced5094",
+      "size": 41660241
+    },
+    {
+      "name": "cli-source",
+      "url": "https://codeload.github.com/arduino/arduino-cli/tar.gz/refs/tags/v1.6.0",
+      "checksum": "d513a9fbac5a30e63dde600d3e44e3376d68a7e2c11e9c692c1afa9b479479b4",
+      "size": 11191524
+    }
+  ]
+}

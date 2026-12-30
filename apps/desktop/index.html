@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a101a" />
+    <meta
+      name="description"
+      content="Gen Electronic — Atelier de conception et de simulation électronique local."
+    />
+    <title>Gen Electronic · Atelier</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="128x128"
+      href="/brand/logo-128.png"
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/logo.svg" />
+    <link rel="stylesheet" href="/startup.css" />
+  </head>
+  <body>
+    <div id="root">
+      <header id="startup-window" hidden>
+        <span>Gen Electronic</span>
+        <div role="group" aria-label="Commandes de la fenêtre">
+          <button
+            id="startup-minimize"
+            type="button"
+            aria-label="Réduire la fenêtre"
+            title="Réduire"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 10h10" />
+            </svg>
+          </button>
+          <button
+            id="startup-maximize"
+            type="button"
+            aria-label="Agrandir la fenêtre"
+            title="Agrandir"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="5" y="5" width="10" height="10" rx="1" />
+            </svg>
+          </button>
+          <button
+            id="startup-close"
+            type="button"
+            aria-label="Fermer l’application"
+            title="Fermer"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="m6 6 8 8M14 6l-8 8" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="startup-fallback" aria-live="polite">
+        <img src="/brand/logo.svg" width="56" height="56" alt="" />
+        <h1>Gen Electronic</h1>
+        <p id="startup-status">Ouverture de votre atelier local…</p>
+        <pre id="startup-detail" hidden></pre>
+        <button id="startup-retry" type="button" hidden>Réessayer</button>
+      </section>
+    </div>
+    <script src="/startup.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

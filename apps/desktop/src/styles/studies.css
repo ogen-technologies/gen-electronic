@@ -1,0 +1,318 @@
+@layer views {
+  .study-workspace {
+    display: grid;
+    grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    color: var(--text);
+  }
+  .study-results {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 18px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .study-config {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 18px;
+    font-size: 12px;
+    line-height: 1.55;
+    border-inline-end: 1px solid var(--line);
+  }
+  .study-config fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+    min-width: 0;
+  }
+  .study-config legend {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 12px;
+  }
+  .study-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+    margin: 10px 0;
+  }
+  .study-field > span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .study-field input {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    padding: 5px 8px;
+    color: var(--text);
+    background: var(--field);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-field select {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    padding: 5px 8px;
+    color: var(--text);
+    background: var(--field);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tolerance-list input {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    padding: 5px 8px;
+    color: var(--text);
+    background: var(--field);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-field input::placeholder {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .study-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .study-hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+  .study-error {
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+  }
+  .study-run {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 0 10px;
+  }
+  .study-run > button {
+    min-height: var(--control-height);
+  }
+  .study-config .small-button {
+    min-height: var(--control-height);
+    font-size: 12px;
+  }
+  .study-results .small-button {
+    min-height: var(--control-height);
+    font-size: 12px;
+  }
+  .tolerance-list {
+    padding: 0;
+    margin: 8px 0;
+    list-style: none;
+  }
+  .tolerance-list li {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+    margin: 10px 0;
+  }
+  .tolerance-list label {
+    flex: 1;
+    min-width: 0;
+  }
+  .tolerance-list label > span {
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+  }
+  .tolerance-list small {
+    white-space: nowrap;
+  }
+  .study-result-heading {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .study-result-heading h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 5px;
+  }
+  .study-empty h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 5px;
+  }
+  .study-result-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .study-exports {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .study-summary {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 14px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-summary strong {
+    font-weight: 600;
+  }
+  .study-chart {
+    display: block;
+    width: 100%;
+    min-height: 140px;
+    max-height: 210px;
+    margin: 10px 0;
+    overflow: visible;
+  }
+  .study-chart text {
+    fill: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .study-nominal {
+    stroke: var(--muted);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+  .study-limit {
+    stroke: var(--amber);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+  }
+  .study-trace {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  .study-chart .inside {
+    fill: var(--accent);
+  }
+  .study-chart .outside {
+    fill: var(--danger);
+  }
+  .study-failed {
+    stroke: var(--danger);
+    stroke-width: 1.5;
+  }
+  .study-table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+  }
+  .study-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-table caption {
+    text-align: start;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .study-table th {
+    color: var(--muted);
+    font-weight: 500;
+    text-align: start;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .study-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .study-table td > span {
+    display: block;
+    min-width: 110px;
+    overflow-wrap: anywhere;
+  }
+  .study-table td:nth-child(3) {
+    white-space: nowrap;
+  }
+  .study-table td small {
+    display: block;
+    color: var(--muted);
+  }
+  .study-table details {
+    min-width: 100px;
+    max-width: 260px;
+    overflow-wrap: anywhere;
+  }
+  .study-table summary {
+    cursor: pointer;
+  }
+  .study-outside {
+    color: var(--danger);
+  }
+  .study-notes {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .study-notes summary {
+    cursor: pointer;
+    color: var(--text);
+  }
+  .study-notes p {
+    margin: 8px 0;
+  }
+  .study-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    padding: 28px;
+    max-width: 60ch;
+    font-size: 13px;
+  }
+  .study-empty > svg {
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .study-empty p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 5px 0 12px;
+  }
+  .study-empty small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}

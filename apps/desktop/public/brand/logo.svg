@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Gen Electronic</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #trace { fill: #398bff }
+      #pad { fill: #36e6e5 }
+    }
+  </style>
+  <path id="trace" fill="#2065f1"
+    d="M22 62 Q18 62 15 59 L5 49 Q2 46 2 42 V22 Q2 18 5 15 L15 5
+       Q18 2 22 2 H42 Q46 2 49 5 L62 18 H45 L41 14 H23 L14 23 V41 L23 50 H34 Z"/>
+  <path id="pad" fill="#0091a0" fill-rule="evenodd"
+    d="M40 26 H62 V42 Q62 46 59 49 L49 59 Q46 62 42 62 H29 L50 41 V38 H40
+       A10 10 0 1 1 40 26 Z
+       M27.5 32 a4.5 4.5 0 1 1 9 0 a4.5 4.5 0 1 1 -9 0 Z"/>
+</svg>

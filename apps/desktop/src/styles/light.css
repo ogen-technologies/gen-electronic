@@ -1,0 +1,257 @@
+/* The workbench uses daylight surfaces. Its instruments sit on a dark canvas. */
+.application-frame[data-theme="light"] {
+  .app-header {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .workspace-switch button[aria-pressed="true"],
+  .view-tabs > button.active {
+    color: var(--accent);
+    background: var(--surface-solid);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    font-weight: 650;
+  }
+  :is(.workspace-switch, .view-tabs) > button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  .assistant-trigger:not(:hover) {
+    background: var(--panel-raised);
+    color: var(--muted);
+  }
+
+  .secondary-button:not(:disabled):not(:hover),
+  .small-button:not(:disabled):not(:hover) {
+    background: var(--field);
+    border-color: var(--line);
+  }
+
+  .run-group select {
+    color: var(--text);
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-inline-end-width: 0;
+  }
+  .run-group select + select {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .pane-tabs,
+  .instrument-top,
+  .firmware-toolbar {
+    background: var(--field);
+  }
+  :is(.pane-tabs, .instrument-tabs) [aria-selected="true"],
+  .template.selected {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 650;
+  }
+  .template.selected {
+    border-color: var(--accent);
+  }
+
+  .tree-row > b,
+  .tree-row > span {
+    color: var(--text);
+  }
+  .tree-row:not(.selected):hover,
+  .project-tree .tree-item:hover {
+    background: var(--color-hover);
+  }
+  .tree-row.selected,
+  .project-tree .tree-item[aria-pressed="true"] {
+    color: var(--text);
+    background: var(--accent-soft);
+    font-weight: 650;
+  }
+  .tree-row.selected > :is(b, svg),
+  .project-tree .tree-item[aria-current] > svg {
+    color: var(--accent);
+  }
+  .project-tree .tree-item[aria-current] > span {
+    font-weight: 700;
+  }
+  .project-tree .part-visibility[aria-pressed="true"] {
+    background: transparent;
+    color: var(--muted);
+  }
+  .project-tree .part-visibility:hover {
+    background: var(--color-hover);
+    color: var(--text);
+  }
+  .part-thumbnail,
+  .selected-thumbnail {
+    background: #53616b;
+  }
+  .fidelity:not(.geometry) {
+    color: var(--color-live);
+  }
+  .fidelity i,
+  .analysis-status.valid > i {
+    background: currentColor;
+  }
+
+  .number-field-control,
+  .text-field-control {
+    border-color: #82909a;
+  }
+  .number-field.invalid .number-field-control {
+    border-color: var(--danger);
+  }
+  .number-field:has(input:disabled) .number-field-control {
+    background: var(--panel-raised);
+    border-color: var(--line-soft);
+    opacity: 1;
+  }
+  .number-field input:disabled {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .lab-footer,
+  .inspector-bottom,
+  .line-numbers {
+    background: var(--field);
+  }
+  .code-area,
+  .code-area textarea {
+    background: var(--surface-solid);
+  }
+  .trace-chart text,
+  .scope-plot text {
+    fill: var(--muted);
+  }
+  .scope-plot .time-cursor {
+    stroke: var(--muted);
+  }
+
+  .modal-backdrop {
+    background: rgb(29 39 49 / 34%);
+  }
+  &:not([data-performance="true"]) .modal {
+    box-shadow: 0 14px 40px rgb(29 39 49 / 15%);
+  }
+  .export-option:not(:disabled):hover,
+  .generation-summary,
+  .local-ai-note {
+    background: var(--field);
+    border-color: var(--line);
+  }
+  .toast {
+    color: var(--color-live);
+    background: var(--color-live-soft);
+    border-color: var(--color-live-border);
+    box-shadow: var(--surface-shadow);
+  }
+  .error-banner {
+    color: var(--danger);
+    background: var(--color-danger-bg);
+    border-color: var(--color-danger-border);
+    box-shadow: var(--surface-shadow);
+  }
+  .error-banner .icon-button {
+    color: var(--danger);
+  }
+
+  .canvas-stage {
+    --text: #eef4f8;
+    --muted: #c4d0da;
+    --faint: #acbdcb;
+    --accent: #8bcaff;
+    --accent-soft: #2c4962;
+    --field: #2b3c4b;
+    --surface-solid: #202e3b;
+    --panel: var(--surface-solid);
+    --line: #617687;
+    --line-soft: #455968;
+    --danger: #ffb5aa;
+    --color-accent-ink: #102130;
+    --color-focus: var(--accent);
+    color-scheme: dark;
+    color: var(--text);
+  }
+
+  .canvas-stage
+    :is(
+      .canvas-toolbox,
+      .view-presets > button,
+      .view-presets > select,
+      .overlay-toggle,
+      .thermal-legend,
+      .viewport-measurement,
+      .transform-bar
+    ) {
+    background: var(--surface-solid);
+    color: var(--muted);
+    border: 1px solid var(--line-soft);
+  }
+  .canvas-stage .view-presets > select {
+    font: 500 12px var(--font-body);
+    color: var(--text);
+  }
+  .canvas-stage .view-presets select:disabled {
+    background: var(--canvas);
+    color: var(--faint);
+    opacity: 1;
+  }
+  .canvas-stage
+    :is(
+      .view-presets > button,
+      .canvas-toolbox > button,
+      .overlay-toggle,
+      .transform-bar button
+    ):where(:enabled:hover) {
+    background: var(--field);
+    color: var(--text);
+  }
+  .canvas-stage
+    :is(
+      .view-presets > button[aria-pressed="true"],
+      .overlay-toggle.active,
+      .transform-snap[aria-pressed="true"]
+    ) {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .canvas-stage
+    :is(
+      .canvas-toolbox button.active,
+      .transform-bar button[aria-pressed="true"]:not(.transform-snap)
+    ) {
+    color: var(--color-accent-ink);
+    background: var(--accent);
+  }
+  .canvas-stage .overlay-toggle.thermal.active {
+    color: #ffda9a;
+    background: #453624;
+    border-color: #82683f;
+  }
+  .thermal-legend > span {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .thermal-legend p,
+  .thermal-legend small {
+    color: var(--muted);
+  }
+  .thermal-legend p {
+    font-variant-numeric: tabular-nums;
+  }
+  .thermal-legend details {
+    pointer-events: auto;
+  }
+  .thermal-legend summary {
+    cursor: pointer;
+    color: var(--accent);
+  }
+  .sketch-plane > path {
+    stroke: #718593;
+    opacity: 1;
+  }
+  .viewport-measurement strong {
+    color: var(--accent);
+  }
+}

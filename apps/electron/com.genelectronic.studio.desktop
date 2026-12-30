@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Gen Electronic
+GenericName=Electronic circuit editor
+GenericName[fr]=Éditeur de circuits électroniques
+Comment=Design and simulate electronic circuits locally
+Comment[fr]=Concevoir et simuler des circuits électroniques localement
+Exec=gen-electronic %f
+MimeType=application/x-genelectronic-project;
+Icon=com.genelectronic.studio
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.genelectronic.studio
+Categories=Education;Electronics;
+Keywords=electronics;PCB;circuit;simulation;ESP32;
+Keywords[fr]=électronique;PCB;circuit;simulation;ESP32;

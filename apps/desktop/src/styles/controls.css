@@ -1,0 +1,219 @@
+@layer components {
+  label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .primary-button {
+    min-height: 52px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 650;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--color-accent-ink);
+  }
+  .primary-button:enabled:hover {
+    background: var(--color-accent-bright);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 8%, transparent);
+    transform: translateY(-1px);
+  }
+  .primary-button:enabled:active {
+    transform: none;
+  }
+  .application-frame .secondary-button,
+  .application-frame .small-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--color-panel-raised);
+    white-space: nowrap;
+  }
+  .application-frame .secondary-button:hover,
+  .application-frame .small-button:hover {
+    background: var(--color-hover);
+  }
+  .application-frame .small-button {
+    min-height: var(--control-height);
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .small-button:enabled:hover {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--faint));
+  }
+  .application-frame .icon-button {
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--muted);
+  }
+  .application-frame .icon-button:hover {
+    color: var(--text);
+    background: var(--color-hover);
+  }
+  .application-frame .icon-button.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .workspace-primary-actions .primary-button {
+    min-height: 44px;
+    height: 44px;
+    padding: 8px 18px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .assistant-trigger {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 99px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .assistant-trigger:hover {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .segmented {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--field);
+    border-radius: 99px;
+  }
+  .segmented > button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .segmented > button.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .number-field,
+  .text-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-width: 0;
+    font-size: 12px;
+  }
+  .number-field-label,
+  .text-field > span {
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .number-field-control,
+  .text-field-control {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--control-height);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--field);
+  }
+  .number-field-control:focus-within,
+  .text-field-control:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .number-field-control input,
+  .text-field-control input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: calc(var(--control-height) - 2px);
+    min-height: 0;
+    padding: 6px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    outline: none;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .number-field-control input {
+    text-align: right;
+  }
+  .number-field-unit {
+    flex: 0 0 auto;
+    padding-right: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .number-field:has(input:disabled) .number-field-control {
+    opacity: 0.65;
+  }
+  .number-field.invalid .number-field-control {
+    border-color: var(--danger);
+  }
+  .number-field > .field-error {
+    grid-column: 1 / -1;
+    line-height: 1.4;
+  }
+  .field-error {
+    color: var(--danger);
+    font-size: 12px;
+  }
+  .settings-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 0;
+    min-height: 60px;
+  }
+  .settings-toggle > span {
+    display: grid;
+    gap: 4px;
+  }
+  .settings-toggle small {
+    color: var(--muted);
+    max-width: 55ch;
+  }
+  .settings-toggle input {
+    flex-shrink: 0;
+  }
+  .count,
+  .micro-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--color-panel-raised);
+    font-variant-numeric: tabular-nums;
+  }
+  .count.error,
+  .micro-badge.amber {
+    color: var(--amber);
+    background: var(--color-warning-bg);
+  }
+  .footnote,
+  .subtle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "gen-electronic-desktop",
+  "productName": "Gen Electronic",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs"
+}

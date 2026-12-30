@@ -1,0 +1,6 @@
+# The contract generator and native build manifests read the exact bytes.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary
